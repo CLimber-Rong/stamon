@@ -277,7 +277,7 @@ namespace stamon::vm {
 
             //以下是一些用于数据类型转换的函数
 
-            inline bool toBool(DTT* dt) {
+            static inline bool toBool(DTT* dt) {
                 switch (dt->getType())
                 {
                 case IDINT:
@@ -297,9 +297,6 @@ namespace stamon::vm {
                 
                 case IDSEQ:
                     return !((SEQ*)dt)->getVal().empty();
-                
-                case datatype::ClassTypeID:
-                    return true;
                 
                 default:
                     return true;

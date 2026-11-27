@@ -1,35 +1,37 @@
-//系统类
+// 平台与系统对象
 
 import stddef;
 import math;
+import native;
 
-Stamon = class {
+stamon = class {
 
     func typeof(self, v) {
-        //给定对象，返回其类型
+        // 返回值的类型名
         return native("typeof", v);
     }
 
     func version(self) {
-        //返回版本号
+        // 返回解释器版本号
         return native("version", null);
     }
-    
+
 }.new;
 
-System = class {
+system = class {
 
-    func throw(self, s) {
-        //抛出异常，同时让虚拟机退出
-        return native("throw", s);
+    func throw(self, msg) {
+        // 抛出异常，并退出虚拟机
+        native("throw", msg);
     }
 
-    func system(self, s) {
-        return native("system", s);
+    func call(self, cmd) {
+        // 执行系统命令，返回退出码
+        return native("system", cmd);
     }
 
-    func exit(self, n) {
-        native("exit", int(n));
+    func exit(self, code) {
+        native("exit", int(code));
     }
 
 }.new;

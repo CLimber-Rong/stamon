@@ -1,27 +1,37 @@
-// 为了防止互相引用的文件出现“未命名变量”的情况
-// 我们借鉴了C++的前置定义
-// 利用def先定义函数名，接着进行具体声明
+// 前置定义：解决库文件互相引用时的“未定义标识符”问题
+// 借鉴C++的做法，先用def声明名称，再在具体模块中实现
 
-//数学库定义
+// 数学与序列工具
 def abs;
 def all;
+def any;
+def sum;
 def range;
 def range_ab;
+def reversed;
 def int;
+def float;
+def bool;
 def len;
 
-//IO库定义
+// 输入输出
 def puts;
 def print;
 def println;
 def input;
 
-//平台库定义
-def Stamon;
-def System;
-
-//字符串库定义
+// 字符串工具
 def str;
+def chr;
+def ord;
+def substr;
+def find;
+def split;
+def join;
 
-//外部调用库定义
+// 平台与系统对象
+def stamon;
+def system;
+
+// 原生外部调用
 def native;

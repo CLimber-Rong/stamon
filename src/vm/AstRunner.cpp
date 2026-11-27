@@ -1037,9 +1037,24 @@ namespace stamon::vm {
 					       );
 				}
 
-				if(postfix_type==ast::PostfixElementType) {
+				if(postfix_type==ast::PostfixIndexType) {
 					//取下标
-					CDT(src, datatype::SequenceType)
+
+					//只有数列和字符串能取下标
+					if (
+						src->getType() != datatype::SequenceTypeID
+						&& src->getType() != datatype::StringTypeID
+					) {
+						THROW(
+							exception::astrunner::TypeError(
+								POSITION, getDataTypeName(src->getType())
+							)
+						);
+					}
+
+					CE;
+
+					//获取下标索引值
 					ast::AstExpression* expr = (ast::AstExpression*)
 					                           postfix_node
 					                           ->Children()
@@ -1052,20 +1067,42 @@ namespace stamon::vm {
 
 					CDT(index_dt, datatype::IntegerType)
 
-					const ArrayList<Variable*>& list 
+					int index = ((datatype::IntegerType*)index_dt)
+									->getVal();
+
+					if(src->getType() == datatype::SequenceTypeID) {
+						const ArrayList<Variable*>& list 
 									= ((datatype::SequenceType*)src)->getVal();
 
-					int index = ((datatype::IntegerType*)index_dt)->getVal();
+						if(index<0 ||index>=list.size()) {
+							THROW(exception::astrunner::IndexError(POSITION));
+							return RetStatus(RetStatusErr, NullVariablePtr());
+						}
 
-					if(index<0 ||index>=list.size()) {
-						THROW(exception::astrunner::IndexError(POSITION));
-						return RetStatus(RetStatusErr, NullVariablePtr());
+						return RetStatus(RetStatusNor, LeftVariablePtr(
+															list[index]
+													)
+										);
 					}
 
-					return RetStatus(RetStatusNor, LeftVariablePtr(
-														list[index]
-												   )
-									);
+					if(src->getType() == datatype::StringTypeID) {
+						String val = ((datatype::StringType*)src)->getVal();
+
+						if(index<0 ||index>=val.length()) {
+							THROW(exception::astrunner::IndexError(POSITION));
+							return RetStatus(RetStatusErr, NullVariablePtr());
+						}
+
+						String::char_type carr[2] = {val[index], '\0'};
+						String index_str(carr);
+
+						return RetStatus(RetStatusNor, RightVariablePtr(
+								manager->MallocObject<datatype::StringType>(
+									index_str
+								)
+							)
+						);
+					}
 
 				}
 
@@ -1263,20 +1300,10 @@ namespace stamon::vm {
 	//一些冗余的函数放到后面
 
 	inline String AstRunner::getDataTypeName(int type) {
-		switch (type)
-		{
-		case stamon::datatype::NullTypeID:		return String("null");
-		case stamon::datatype::ClassTypeID:		return String("class");
-		case stamon::datatype::MethodTypeID:	return String("function");
-		case stamon::datatype::IntegerTypeID:	return String("int");
-		case stamon::datatype::FloatTypeID:		return String("float");
-		case stamon::datatype::DoubleTypeID:	return String("double");
-		case stamon::datatype::ObjectTypeID:	return String("object");
-		case stamon::datatype::SequenceTypeID:	return String("sequence");
-		case stamon::datatype::StringTypeID:	return String("string");
-		case -1:								return String("identifier");
-		default:								return String("unknown-type");
+		if(type == -1) {
+			return String("identifier");
 		}
+		return sfn::getDataTypeName(type);
 	}
 
 	inline String AstRunner::getExecutePosition() {

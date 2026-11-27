@@ -1054,7 +1054,7 @@ namespace stamon::c {
 
 					if(
 					    p->postfix_type!=ast::PostfixMemberType
-					    &&p->postfix_type!=ast::PostfixElementType
+					    &&p->postfix_type!=ast::PostfixIndexType
 					) {	//如果不满足左值后缀条件
 						THROW(exception::compiler::AssignmentError(POSITION));
 					}
@@ -1170,7 +1170,7 @@ namespace stamon::c {
 					_match(TokenRSB);
 					return Ast<ast::AstPostfix>(
 					           line,
-					           ast::PostfixElementType,
+					           ast::PostfixIndexType,
 					           (ast::AstNode*)expr
 					       );
 				}

@@ -1,7 +1,7 @@
-//标准输入输出库
+// 标准输入输出库
 
 import stddef;
-import math;
+import native;
 import string;
 
 func puts(s) {

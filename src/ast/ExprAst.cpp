@@ -14,7 +14,7 @@ namespace stamon::ast {
 enum _PostfixType {
 	// 后缀类型定义
 	PostfixMemberType = 0, // 成员后缀
-	PostfixElementType, // 下标后缀
+	PostfixIndexType, // 下标后缀
 	PostfixCallType, // 调用函数后缀
 	PostfixNewType, // 新建对象后缀
 	PostfixTypeCount // 类型总数
