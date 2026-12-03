@@ -249,15 +249,11 @@ namespace stamon::vm {
 			 */
 
 			Variable* NewVariable(int id) {
-				Variable* result = new Variable();
-				result->data = &NullConst;
-				Scopes.at(Scopes.size()-1).put(id, result);
-				return result;
+				return NewVariable(id, &NullConst);
 			}
 
 			Variable* NewVariable(int id, datatype::DataType* val) {
-				Variable* result = new Variable();
-				result->data = val;
+				Variable* result = new Variable(val);
 				Scopes.at(Scopes.size()-1).put(id, result);
 				return result;
 			}
