@@ -102,7 +102,7 @@ namespace stamon::ast {
 				return children;
 			}
 
-			virtual int getType() {
+			int getType() {
 				//获得节点类型
 				return id;
 			}

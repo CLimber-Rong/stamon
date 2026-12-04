@@ -22,8 +22,5 @@ public:
 		children->add((AstNode *) port);
 		children->add((AstNode *) result);
 	}
-	virtual int getType() {
-		return AstSFNType;
-	}
 };
 } // namespace stamon::ast

@@ -47,7 +47,7 @@ namespace stamon::datatype {
 			DataType(int type_id) {
 				type = type_id;
 			}
-			virtual int getType() const {
+			int getType() const {
 				return type;
 			}
 			virtual ~DataType() = default;	//等价于~DataType() {}

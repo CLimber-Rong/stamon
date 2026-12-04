@@ -41,7 +41,7 @@
 
 本项目已加入开源项目保护宣言（MOSPP），我们建议开发者们遵守此宣言所倡导的开源精神（当然，这**只具有道德约束力**）。
 
-## 开发者
+## 贡献者
 
 * CLimber-Rong [Github主页](https://github.com/CLimber-Rong) [Gitee主页](https://gitee.com/QuXiangrong)
 * copi143 [Github主页](https://github.com/copi143)

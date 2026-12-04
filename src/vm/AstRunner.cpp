@@ -130,8 +130,7 @@ namespace stamon::vm {
 			sfn::SFN sfn;
 			TypeCalculator typecalculator;
 
-			int RunningLineNo;
-			String RunningFileName;
+			ast::AstNode* RunningNode = NULL;
 
 			AstRunner() {
 				BIND(Program)
@@ -193,8 +192,7 @@ namespace stamon::vm {
 			}
 
 			RetStatus runAst(ast::AstNode* node) {
-				RunningLineNo = node->lineNo;
-				RunningFileName = node->filename;
+				RunningNode = node;
 
 				if(node->getType()==-1) {
 					//叶子节点
@@ -323,9 +321,12 @@ namespace stamon::vm {
 				/*先获取容器*/
 				auto container = method->getContainer();
 
-				/*再获得形参*/
-				auto FormArg = *(method->getVal()->Children());
-				FormArg.erase(FormArg.size()-1);	//删除ast::AstBlock，只保留参数
+				//使用引用防止无意义的拷贝
+				ArrayList<ast::AstNode*>& form_args =
+				    *(method->getVal()->Children());
+
+				//形参个数不能算上结尾的ast::AstBlock节点
+				int form_arg_num = form_args.size()-1;
 
 				/*接着计算实际参数的表达式*/
 				ArrayList<datatype::DataType*> args_val;
@@ -351,14 +352,14 @@ namespace stamon::vm {
 				}
 
 				/*然后对比形参和实参的个数*/
-				if(FormArg.size()!=args_val.size()) {
+				if(form_arg_num!=args_val.size()) {
 					//形式参数个数要等于实际参数个数
 					THROW(
 						exception
 						::astrunner
 						::ArgumentsError(
 							POSITION,
-							toString(FormArg.size()),
+							toString(form_arg_num),
 							toString(args_val.size())
 						)
 					);
@@ -374,10 +375,10 @@ namespace stamon::vm {
 				}
 
 				/*存入参数*/
-				for(int i=0,len=FormArg.size(); i<len; i++) {
+				for(int i=0,len=form_arg_num; i<len; i++) {
 					manager->NewVariable(
 					    (
-					        (ast::AstLeaf*)FormArg.at(i)
+					        (ast::AstLeaf*)form_args.at(i)
 					    )
 					    ->getVal(),
 					    args_val[i]
@@ -385,26 +386,7 @@ namespace stamon::vm {
 				}
 
 				/*执行函数体*/
-				auto st = RUN(
-				              method
-				              ->getVal()
-				              ->Children()
-				              ->at(FormArg.size())
-				          );
-				/*
-				 * 这里用到了一些简便思路
-				 * 我想要运行函数体（即ast::AstBlock）
-				 * 函数体位于Children()的最后一个元素
-				 * 如果直接暴力的访问最后一个元素，那么代码要写为
-				 * method->getVal()->Children()->at(
-				 * 		method->getVal()->Children->size()-1
-				 * )
-				 * 这样太复杂了
-				 * 我注意到：
-				 * 		FormArg.size()
-				 * 		= method->getVal()->Children->size()-1
-				 * 所以以FormArg.size()访问函数体
-				 */
+				auto st = RUN(form_args.at(form_arg_num));
 
 				/*弹出作用域*/
 				manager->popScope();
@@ -1303,13 +1285,20 @@ namespace stamon::vm {
 	}
 
 	inline String AstRunner::getExecutePosition() {
-		if (RunningFileName.empty() && RunningLineNo == -1) {
-			// 字节码中被没有调试信息，即被字节码被strip过
+		if (RunningNode==NULL) {
 			return String("");
-		} else {
-			return String("at \"") + RunningFileName + String("\": ")
-				+ toString(RunningLineNo) + String(": ");
 		}
+
+		const String& filename = RunningNode->filename;
+		int lineno = RunningNode->lineNo;
+
+		if(filename.empty() && lineno == -1) {
+			//字节码中被没有调试信息，即被字节码被strip过
+			return String("");
+		}
+
+		return String("at \"") + filename + String("\": ")
+			   + toString(lineno) + String(": ");
 	}
 } //namespace stamon::vm
 
