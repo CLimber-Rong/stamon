@@ -1,0 +1,190 @@
+program: { statement } EOF.
+
+statement:  import_stmt
+            | module_stmt
+            | block_stmt.
+
+block_stmt: class_decl
+            | func_decl
+            | var_decl
+            | if_stmt
+            | while_stmt
+            | for_stmt
+            | break_stmt
+            | continue_stmt
+            | panic_stmt
+            | return_stmt
+            | empty_stmt
+            | expression ";"
+
+(* 导入语句 *)
+import_stmt:    "import"
+                (
+                    STRING  (* 导入源码文件 *)
+                    | qualified_iden   (* 导入模块 *)
+                ) ";".
+
+(* 模块语句 *)
+module_stmt:    module_decl
+                | module_expr.
+
+module_decl:    "module" qualified_iden { "," qualified_iden } module_body.
+
+module_expr:    "module" qualified_iden
+                "=" qualified_iden { "=" qualified_iden } ";".
+
+module_body:    "{" { statement } "}".
+
+(* 类定义语句 *)
+class_decl: "class" IDEN class_body.
+
+class_body: [ "(" class_init_param_list ")" ]
+            (
+                "{" { class_body_stmt } "}"
+                | ":" class_body_stmt
+            ).
+
+(* 类对象初始化参数 *)
+class_init_param_list:  [ class_init_param_item { "," class_init_param_item } ].
+class_init_param_item:  [ "def" ] IDEN. (* 使用def意味着参数会被保存为同名类成员 *)
+
+(* 类体语句 *)
+class_body_stmt:    class_import_stmt
+                    | block_stmt
+                    | "init" block.
+
+(* 导入指定对象为成员 *)
+class_import_stmt:  class_import_single
+                    | class_import_multiple.
+
+class_import_single:    "import" qualified_iden ";".
+
+class_import_multiple:  "from" qualified_iden "import" identifier_list ";".
+
+(* 变量定义语句 *)
+var_decl:   "def" var_item { "," var_item } ";".
+var_item:   IDEN [ "=" expression ].
+
+(* 函数定义语句 *)
+func_decl:  "func" IDEN (
+                func_block_body
+                | func_expr_body ";"
+                (* 与表达式体匿名函数不同，表达式体函数定义末尾要分号 *)
+            ).
+
+func_block_body:    [ "(" [ identifier_list ] ")" ] block.
+
+func_expr_body:    [ "(" [ identifier_list ] ")" ] "=>" expression.
+
+(* 代码块 *)
+block:  multi_stmt_block
+        | single_stmt_block.
+
+multi_stmt_block:   "{" { block_stmt } "}". (* 多语句块 *)
+
+single_stmt_block:  ":" block_stmt. (* 单语句块 *)
+
+(* 判断语句，采用就近匹配原则 *)
+if_stmt:    "if" expression block { "elif" expression block } [ "else" block ].
+
+(* 条件循环语句 *)
+while_stmt: "while" expression block.
+
+(* 迭代循环语句 *)
+for_stmt:   "for" IDEN "in" expression_list block.  (* 可以一次迭代遍历多个对象 *)
+
+(* 退出循环语句 *)
+break_stmt: "break" ";".
+
+(* 继续循环语句 *)
+continue_stmt: "continue" ";".
+
+(* 原地崩溃语句 *)
+panic_stmt: "panic" ";".
+
+(* 返回语句 *)
+return_stmt:    "return" expression ";".
+
+(* 空语句 *)
+empty_stmt: ";".
+
+(* 表达式 *)
+expression: left_value assign expression
+            | right_value
+
+(* 左右值 *)
+left_value: ( IDEN | member_access ) { left_postfix }.
+left_postfix:   member_access
+                | index_access.
+
+(* 右值，这里需要降低表达式体匿名函数的优先级，防止其参与运算 *)
+right_value:    binary
+                | expr_bodied_anon_func.
+
+expr_bodied_anon_func:  "func" func_expr_body.
+
+(* 后缀运算 *)
+member_access:  "." IDEN.
+index_access:   "[" expression "]".
+call:   "(" [ expression_list ] ")".
+new:    "." "new" [ call ].
+
+(* 二元运算 *)
+binary: log_or
+log_or: log_and { "||" log_and }.
+log_and:    bit_or { "&&" bit_or }.
+bit_or: bit_xor { "|" bit_xor }.
+bit_xor:    bit_and { "^" bit_and }.
+bit_and:    equality { "&" equality }.
+equality:   relational { ("==" | "!=") relational }.
+relational: shift { ("<" | ">" | "<=" | ">=") shift }.
+shift:  additive { ("<<" | ">>") additive }.
+additive:   multiplicative { ("+" | "-") multiplicative }.
+multiplicative: exponent { ("*" | "/" | "%") exponent }.
+exponent:   unary [ "**" exponent ].
+
+(* 单目运算 *)
+unary:  ("!" | "~" | "+" | "-") unary
+        | primary { postfix }.
+postfix:    member_access
+            | index_access
+            | new
+            | call.
+
+(* 构成表达式的主要单位 *)
+primary:    IDEN
+            | INT
+            | FLOAT
+            | STRING
+            | TRUE
+            | FALSE
+            | UNIT
+            | member_access (* 直接访问其他成员 *)
+            | array_literal
+            | list_literal
+            | block_bodied_anon_func
+            | anon_class
+            | native
+            | "(" expression ")".
+
+(* 列表字面量 *)
+array_literal:  "[" expression "]". (* 从长度初始化列表，只允许访问经过初始化的值 *)
+
+list_literal: "{" [ expression_list ] "}".  (* 从内容初始化列表 *)
+
+(* 块体匿名函数和匿名类 *)
+block_bodied_anon_func:    "func" func_block_body.
+
+anon_class: "class" class_body.
+
+(* 外部库调用 *)
+native: "native" "(" expression [ "," expression_list ] ")".
+
+(* 表达式列表 *)
+expression_list:    expression { "," expression }.
+
+(* 标识符列表 *)
+identifier_list:    IDEN { "," IDEN }.
+
+(* 限定标识符 *)
+qualified_iden:    IDEN { "." IDEN }.
