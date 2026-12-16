@@ -1,3 +1,4 @@
+(* 语法层 *)
 program: { statement } EOF.
 
 statement:  import_stmt
@@ -15,7 +16,7 @@ block_stmt: class_decl
             | panic_stmt
             | return_stmt
             | empty_stmt
-            | expression ";"
+            | expression ";".
 
 (* 导入语句 *)
 import_stmt:    "import"
@@ -110,7 +111,12 @@ empty_stmt: ";".
 
 (* 表达式 *)
 expression: left_value assign expression
-            | right_value
+            | right_value.
+
+assign: "="
+        | "||=" | "&&="
+        | "|=" | "^=" | "&=" | "<<=" | ">>="
+        | "+=" | "-=" | "*=" | "/=" | "%=" | "**=".
 
 (* 左右值 *)
 left_value: ( IDEN | member_access ) { left_postfix }.
@@ -130,7 +136,7 @@ call:   "(" [ expression_list ] ")".
 new:    "." "new" [ call ].
 
 (* 二元运算 *)
-binary: log_or
+binary: log_or.
 log_or: log_and { "||" log_and }.
 log_and:    bit_or { "&&" bit_or }.
 bit_or: bit_xor { "|" bit_xor }.
@@ -178,7 +184,7 @@ block_bodied_anon_func:    "func" func_block_body.
 anon_class: "class" class_body.
 
 (* 外部库调用 *)
-native: "native" "(" expression [ "," expression_list ] ")".
+native: "native" "(" expression_list ")".
 
 (* 表达式列表 *)
 expression_list:    expression { "," expression }.
@@ -188,3 +194,59 @@ identifier_list:    IDEN { "," IDEN }.
 
 (* 限定标识符 *)
 qualified_iden:    IDEN { "." IDEN }.
+
+(* 词法层 *)
+
+(* 输入结束 *)
+EOF:    ? end of input ?.
+
+(* 空白符 *)
+WHITESPACE: "[ \t\r\n]+".
+
+(* 行注释 *)
+COMMENT:    "//[^\r\n]*".
+
+(* 标识符边界 *)
+IDEN_BOUNDARY:  "(?![A-Za-z0-9_])".
+
+(* 关键字 *)
+KEYWORD:    "(?:" + KEYWORD_SET + ")" + IDEN_BOUNDARY.
+
+KEYWORD_SET:    "break|class|continue|def|elif|else|for|from|func"
+                + "|if|import|init|in|module|native|new|panic|return|while"
+                + "|true|false|unit".
+
+(* 布尔字面量 *)
+TRUE:   "true" + IDEN_BOUNDARY.
+FALSE:  "false" + IDEN_BOUNDARY.
+
+(* 单元字面量 *)
+UNIT:   "unit" + IDEN_BOUNDARY.
+
+(* 标识符 *)
+IDEN:   "@?"
+        + "(?!(?:" + KEYWORD_SET + ")" + IDEN_BOUNDARY + ")"
+        + "[A-Za-z_]" + "[A-Za-z0-9_]*".
+
+(* 整数。支持十六进制、十进制、八进制、二进制。大小写不敏感 *)
+INT:    HEX_INT
+        + "|" + BIN_INT
+        + "|" + OCT_INT
+        + "|" + DEC_INT.
+
+HEX_INT:    "0[xX][0-9A-Fa-f]+".
+DEC_INT:    "0|[1-9][0-9]*".
+OCT_INT:    "0[oO][0-7]+".
+BIN_INT:    "0[bB][01]+".
+
+(* 浮点数。双精度，支持小数写法和指数写法 *)
+FLOAT:  "[0-9]+\.[0-9]+([eE][+-]?[0-9]+)?".
+
+(* 字符串。转义设计参考自C语言 *)
+STRING: "\"" + "(?:" + STRING_CHAR + "|" + STRING_ESC + ")*" + "\"".
+
+STRING_CHAR:    "[^\"\\\r\n]". (* 非转义字符 *)
+
+STRING_ESC: "\\"    (* 转义字符 *)
+            + "(?:['\"?\\abfnrtv]|[0-7]{1,3}"
+            + "|x[0-9A-Fa-f]+|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8})".
