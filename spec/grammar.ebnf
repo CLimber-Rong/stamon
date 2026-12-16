@@ -165,6 +165,7 @@ primary:    IDEN
             | TRUE
             | FALSE
             | UNIT
+            | SELF
             | member_access (* 直接访问其他成员 *)
             | array_literal
             | list_literal
@@ -214,7 +215,7 @@ KEYWORD:    "(?:" + KEYWORD_SET + ")" + IDEN_BOUNDARY.
 
 KEYWORD_SET:    "break|class|continue|def|elif|else|for|from|func"
                 + "|if|import|init|in|module|native|new|panic|return|while"
-                + "|true|false|unit".
+                + "|true|false|unit|self".
 
 (* 布尔字面量 *)
 TRUE:   "true" + IDEN_BOUNDARY.
@@ -222,6 +223,9 @@ FALSE:  "false" + IDEN_BOUNDARY.
 
 (* 单元字面量 *)
 UNIT:   "unit" + IDEN_BOUNDARY.
+
+(* 成员所处的容器 *)
+SELF:   "self" + IDEN_BOUNDARY.
 
 (* 标识符 *)
 IDEN:   "@?"
