@@ -104,7 +104,7 @@ continue_stmt: "continue" ";".
 panic_stmt: "panic" ";".
 
 (* 返回语句 *)
-return_stmt:    "return" expression ";".
+return_stmt:    "return" [ expression ] ";".
 
 (* 空语句 *)
 empty_stmt: ";".
@@ -119,9 +119,10 @@ assign: "="
         | "+=" | "-=" | "*=" | "/=" | "%=" | "**=".
 
 (* 左右值 *)
-left_value: ( IDEN | member_access ) { left_postfix }.
+left_value: ( IDEN | SELF | member_access ) { left_postfix }.
 left_postfix:   member_access
-                | index_access.
+                | index_access
+                | exception_check.
 
 (* 右值，这里需要降低表达式体匿名函数的优先级，防止其参与运算 *)
 right_value:    binary
@@ -134,6 +135,7 @@ member_access:  "." IDEN.
 index_access:   "[" expression "]".
 call:   "(" [ expression_list ] ")".
 new:    "." "new" [ call ].
+exception_check:    "?".
 
 (* 二元运算 *)
 binary: log_or.
@@ -142,20 +144,21 @@ log_and:    bit_or { "&&" bit_or }.
 bit_or: bit_xor { "|" bit_xor }.
 bit_xor:    bit_and { "^" bit_and }.
 bit_and:    equality { "&" equality }.
-equality:   relational { ("==" | "!=") relational }.
-relational: shift { ("<" | ">" | "<=" | ">=") shift }.
+equality:   relational [ ("==" | "!=") relational ].
+relational: shift [ ("<" | ">" | "<=" | ">=") shift ].
 shift:  additive { ("<<" | ">>") additive }.
 additive:   multiplicative { ("+" | "-") multiplicative }.
-multiplicative: exponent { ("*" | "/" | "%") exponent }.
-exponent:   unary [ "**" exponent ].
+multiplicative: unary { ("*" | "/" | "%") unary }.
+exponent:   primary { postfix } [ "**" unary ]. (* 幂运算的优先级比单目运算更高 *)
 
 (* 单目运算 *)
 unary:  ("!" | "~" | "+" | "-") unary
-        | primary { postfix }.
+        | exponent.
 postfix:    member_access
             | index_access
             | new
-            | call.
+            | call
+            | exception_check.
 
 (* 构成表达式的主要单位 *)
 primary:    IDEN
