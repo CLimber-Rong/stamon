@@ -22,7 +22,7 @@ block_stmt: class_decl
 import_stmt:    "import"
                 (
                     STRING  (* 导入源码文件 *)
-                    | qualified_iden   (* 导入模块 *)
+                    | qualified_iden    (* 导入模块 *)
                 ) ";".
 
 (* 模块语句 *)
@@ -119,7 +119,7 @@ assign: "="
         | "+=" | "-=" | "*=" | "/=" | "%=" | "**=".
 
 (* 左右值 *)
-left_value: ( IDEN | SELF | member_access ) { left_postfix }.
+left_value: ( IDEN | SELF | GLOBAL | member_access ) { left_postfix }.
 left_postfix:   member_access
                 | index_access
                 | exception_check.
@@ -197,7 +197,7 @@ expression_list:    expression { "," expression }.
 identifier_list:    IDEN { "," IDEN }.
 
 (* 限定标识符 *)
-qualified_iden:    IDEN { "." IDEN }.
+qualified_iden: [ "global" "." ] IDEN { "." IDEN }.
 
 (* 词法层 *)
 
@@ -218,7 +218,7 @@ KEYWORD:    "(?:" + KEYWORD_SET + ")" + IDEN_BOUNDARY.
 
 KEYWORD_SET:    "break|class|continue|def|elif|else|for|from|func"
                 + "|if|import|init|in|module|native|new|panic|return|while"
-                + "|true|false|unit|self".
+                + "|true|false|unit|self|global".
 
 (* 布尔字面量 *)
 TRUE:   "true" + IDEN_BOUNDARY.
@@ -229,6 +229,9 @@ UNIT:   "unit" + IDEN_BOUNDARY.
 
 (* 成员所处的容器 *)
 SELF:   "self" + IDEN_BOUNDARY.
+
+(* 全局限定符 *)
+GLOBAL: "global" + IDEN_BOUNDARY.
 
 (* 标识符 *)
 IDEN:   "@?"

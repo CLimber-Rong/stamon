@@ -272,6 +272,7 @@ assign = _ op:( "||=" / "&&="
 left_value = _ base:(
       name:IDEN { return { type: 'Identifier', name }; }
       / s:SELF { return { type: 'Self' }; }
+      / g:global_access { return g; }
       / m:member_access { return m; }
     ) chain:left_postfix* _ {
   return chainPostfix(base, chain);
@@ -291,6 +292,14 @@ expr_bodied_anon_func = _ "func" IDEN_BOUNDARY _
 }
 
 // (* 后缀运算 *)
+global_access = _ "global" IDEN_BOUNDARY _ "." _ name:IDEN _ {
+  return {
+    type: 'MemberAccess',
+    object: { type: 'GlobalRoot' },
+    name,
+  };
+}
+
 member_access = _ "." _ name:IDEN _ {
   return { type: 'MemberAccess', object: null, name };
 }
@@ -416,6 +425,7 @@ primary = _ value:(
     / FALSE { return { type: 'BoolLiteral', value: false }; }
     / UNIT { return { type: 'UnitLiteral' }; }
     / SELF { return { type: 'Self' }; }
+    / g:global_access { return g; }
     / m:member_access { return m; }
     / a:array_literal { return a; }
     / l:list_literal { return l; }
@@ -466,9 +476,14 @@ identifier_list = _ first:IDEN
 }
 
 // (* 限定标识符 *)
-qualified_iden = _ first:IDEN
+qualified_iden = _ isGlobal:("global" IDEN_BOUNDARY _ "." _ { return true; })?
+  first:IDEN
   rest:( _ "." _ item:IDEN { return item; } )* _ {
-  return { type: 'QualifiedIden', names: [first, ...rest] };
+  return {
+    type: 'QualifiedIden',
+    names: [first, ...rest],
+    isGlobal: isGlobal === true,
+  };
 }
 
 // (* 词法层 *)
@@ -493,10 +508,12 @@ KEYWORD = KEYWORD_SET IDEN_BOUNDARY {
   return text();
 }
 
-KEYWORD_SET = "break" / "class" / "continue" / "def" / "elif" / "else"
-            / "for" / "from" / "func" / "if" / "import" / "init"
-            / "in" / "module" / "native" / "new" / "panic"
-            / "return" / "while" / "true" / "false" / "unit" / "self"
+KEYWORD_SET = "class" / "init" / "new" / "from" / "import" 
+              / "func" / "def" / "module"
+              / "if" / "elif" / "else"
+              / "for" / "in" / "while" / "continue" / "break"
+              / "native" / "panic" / "return"
+              / "true" / "false" / "unit" / "self" / "global"
 
 // (* 布尔字面量 *)
 TRUE = "true" IDEN_BOUNDARY {

@@ -40,6 +40,7 @@
 * 被导入的成员可以裸名访问，不需要使用限定符访问。
 * 模块作为类似命名空间的存在，不是实例对象，不能被导入，只有模块内部的对象能被导入。
 * 不能使用`from 模块名 import ...`，`from`的目标必须是一个实例对象，只能使用诸如`import 模块名.对象`的方式去导入对象。
+* 导入的限定符也可以使用`global`来控制查找方式，详见`names-and-scopes.md`。
 
 ### `self`
 
@@ -165,7 +166,7 @@ module env {
 }
 
 class Client() {
-    import env.cfg;
+    import global.env.cfg;
     from cfg import timeout, retries;
 
     func total() => .timeout + .retries + .cfg.timeout;
