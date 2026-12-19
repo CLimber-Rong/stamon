@@ -65,82 +65,117 @@
 ### 错误处理
 
 * 在初始化时若使用`?`检测到了异常对象，则需立即返回该错误对象，此时`.new(...)` 的结果就是错误对象本身。
-* 调用方可写 `C.new(...)?` 继续传播；`?` 错误路径不要求成员已赋值。详见`error-handling.md`。
+* 调用方可写 `C.new(...)?` 继续传播。
+* 使用`?`并检测到异常时，需要直接退出初始化，不要求成员全部被赋值。详见`error-handling.md`。
 
 ## 正确示例
 
 ```stamon
-// 基础示例
+// 类体可裸名访问成员，方法通过self.member或.member访问成员
 class Point(def x, def y) {
-    def sum = x + y;                 // 类体可以裸名访问成员
+    def sum = x + y;
+
     func moved(dx, dy) => Point.new(self.x + dx, self.y + dy);
-    func total() => .x + .y;         // .x是self.x的语法糖
+    func total() => .x + .y;
 }
 
 def p = Point.new(1, 2);
-println(p.sum);              // 3
+println(p.sum); // 3
 
-p.x = 9;                             // 普通def成员可外部赋值
-println(p.moved(1, 1).x);    // 10
+p.x = 9;
+println(p.moved(1, 1).total()); // 13
 ```
 
 ```stamon
-// init 作用域、多个 init、提前 return;
-class User(def name, tag) {
+// 带def参数成为成员，不带def参数只在初始化期间可见
+class User(def name, role) {
+    def label;
+
     init {
-        def t = tag + "!";           // t是init的局部，不泄漏到类体
-        println(t);
+        def prefix = "[" + role + "]";
+        label = prefix + " " + name;
     }
-    init: println(name);     // 单语句形式，按出现顺序执行
-    func label() => .name;           // 不带def的tag不是成员，方法里不可见
+
+    init {
+        if name == "" { label = "[" + role + "] guest"; }
+    }
+
+    func display() => .label;
 }
 
-User.new("amy", "vip");              // 依次输出vip!和amy
-
-class Limit(def x) {
-    def y = x * 2;
-    if x < 0 { y = 0; return; }      // 提前结束初始化，返回实例
-}
-
-println(Limit.new(-1).y);    // 0
+def user = User.new("Mina", "admin");
+println(user.display()); // [admin] Mina
 ```
 
 ```stamon
-// 方法、匿名函数成员、成员类
-class Counter(def n) {
+// 提前return;结束初始化并返回已完整赋值的实例
+class Session(def token) {
+    def status;
+
+    if token == "" {
+        status = "anonymous";
+        return;
+    }
+
+    status = "authenticated";
+}
+
+def guest = Session.new("");
+def member = Session.new("secret");
+println(guest.status);  // anonymous
+println(member.status); // authenticated
+```
+
+```stamon
+// 方法、匿名函数成员和成员类有不同的访问方式
+class Counter(def count) {
     class Step { def size = 1; }
-    def bump = func(k) => k + 1;     // 成员变量，不是方法，看不到self和成员
-    func inc() => .n = .n + 1;       // 方法内必须self.或.。赋值表达式的值是写入值
-    func twice() => .inc() + self.inc();  // 调用其他方法须self.m()或.m()
+    def bump = func(n) => n + 1;
+
+    func increment() => .count = .count + 1;
+    func twice() => .increment() + .increment();
 }
 
 def c = Counter.new(0);
-
-println(c.inc());                 // 1
-println(c.bump(4));               // 5
-println(Counter.Step.new().size); // 输出1，C.member只暴露成员类
+println(c.twice());             // 3
+println(c.bump(4));              // 5
+println(Counter.Step.new.size);  // 1
+println(c.Step.new().size);      // 1
 ```
 
 ```stamon
-// 类体导入：从模块里的实例对象导入成员，实现鸭子类型+组合
+// 匿名类也使用相同的初始化和成员访问规则
+def Pair = class(def left, def right) {
+    def sum = left + right;
+    func total() => .sum;
+};
+
+def pair = Pair.new(2, 3);
+println(pair.total()); // 5
+```
+
+```stamon
+// 从模块中的实例导入成员，导入后可在类体作用域裸名访问
 module env {
     class Settings() {
         def timeout = 5;
         def retries = 1;
     }
+    def cfg = Settings.new();
 }
 
 class Client() {
-    def cfg = Settings.new();
-    from cfg import timeout, retries;   // 从实例对象cfg批量导入成员
-    func show() => println(self.timeout + self.retries + self.cfg.timeout);
+    import env.cfg;
+    from cfg import timeout, retries;
+
+    func total() => .timeout + .retries + .cfg.timeout;
 }
 
-Client.new().show();    // 11
+println(Client.new().total()); // 11
 ```
 
 ```stamon
-// 类体导入：从普通实例对象导入成员，成员是值拷贝
+// 导入实例与导入成员值，后者不会随源成员改变
 class Box(def size) {
     def label = "box";
 }
@@ -148,50 +183,92 @@ class Box(def size) {
 def box = Box.new(3);
 
 class Wrapper() {
-    import box;              // box成为同名成员
-    from box import size;    // size成为同名成员
-    func show() => println(self.size, self.box.label);
+    import box;
+    from box import size;
 }
 
-def w = Wrapper.new();
-box.size = 9;                // 之后修改box不影响已导入的成员
-w.show();                    // 3 box
+def wrapper = Wrapper.new();
+println(wrapper.size);      // 3
+box.size = 9;
+println(wrapper.size);      // 3
+println(wrapper.box.label); // box
 ```
 
 ```stamon
-// 匿名类、?的帧归属
-def o = class(def v) { def x = v; }.new(7);
-println(o.x);                // 输出7
-
-class Err(def msg) { func @is_error() => true; }
+// 初始化中的?返回错误对象，调用方可继续传播
+class Err(def message) {
+    func @is_error() => true;
+}
 
 class Config(def raw) {
-    def value = raw?;        // 出错时，整个初始化函数返回该错误对象
+    def value = raw?;
     func get() => self.value;
 }
 
-def bad = Config.new(Err.new("坏"));
-println(bad.@is_error());    // 输出true，.new的结果就是错误对象
+def failed = Config.new(Err.new("invalid"));
+println(failed.@is_error()); // true
 
-func open(raw) => Config.new(raw)?;  // 调用方用?继续传播
-println(open(5).get());      // 5
+func load(raw) => Config.new(raw)?;
+println(load(5).get()); // 5
 ```
 
 ## 错误示例
 
 ```stamon
-class Bad(def x) {
-    return x;                        // 类体禁止return表达式
+// 类体只能用return;提前退出，不能返回表达式
+class Invalid(def value) {
+    return value;
+}
+```
+
+```stamon
+// 正常结束路径上的每个成员都必须确定赋值
+class Box(def width) {
+    def height;
+    if width > 0 { height = width; }
+}
+```
+
+```stamon
+// 方法不能访问不带def的初始化参数
+class User(def name, role) {
+    func roleName() => role;
+}
+```
+
+```stamon
+// 匿名函数不是方法，不能访问self
+class User(def name) {
+    def getName = func() => self.name;
+}
+```
+
+```stamon
+// self不可赋值
+class Point(def x) {
+    func reset() {
+        self = 1;
+        return;
+    }
+}
+```
+
+```stamon
+// 给实例的方法赋值会在运行时出错
+class Worker() {
+    func run() => 1;
 }
 
-class BadBox(def w) {
-    def h;
-    if w > 0 { h = 1; }              // w<=0时h未确定赋值
+def worker = Worker.new();
+worker.run = 2;
+```
+
+```stamon
+// 给实例的成员类赋值会在运行时出错
+class Worker() {
+    class Result {}
 }
 
-class P(def x) {
-    func get() => x;                 // 方法内必须self.x或.x
-    def f = func() => self.x;        // 匿名函数看不到self
-    func reset() { self = 1; return; }  // self不可赋值
-}
+def worker = Worker.new();
+worker.Result = 2;
 ```
