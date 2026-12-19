@@ -35,8 +35,11 @@
 ### 类体导入
 
 * 使用`import`/`from`从其他对象中导入成员，从而实现鸭子类型+组合的效果。
-* 使用诸如`import  a.b.c;`的形式从其他对象中导入一个成员（此时`c`会被导入为同名成员）。
-* 使用`from a import b,c,...;`的形式从对象`a`中批量导入成员（此时的`b,c,...`会被导入为同名成员）。
+* 使用诸如`import a.b.c;`的形式导入一个实例对象作为成员（此时`c`会被导入为同名成员）。
+* 使用`from a import b,c,...;`的形式从实例对象`a`中批量导入成员（此时的`b,c,...`会被导入为同名成员）。
+* 被导入的成员可以裸名访问，不需要使用限定符访问。
+* 模块作为类似命名空间的存在，不是实例对象，不能被导入，只有模块内部的对象能被导入。
+* 不能使用`from 模块名 import ...`，`from`的目标必须是一个实例对象，只能使用诸如`import 模块名.对象`的方式去导入对象。
 
 ### `self`
 
@@ -115,28 +118,55 @@ def c = Counter.new(0);
 
 println(c.inc());                 // 1
 println(c.bump(4));               // 5
-println(Counter.Step.new().size); // 输出1，C.member 只暴露成员类
+println(Counter.Step.new().size); // 输出1，C.member只暴露成员类
 ```
 
 ```stamon
-// 类体导入、匿名类、? 的帧归属
-module cfg { def timeout = 30; }
-
-class Client() {
-    import cfg;
-    from cfg import timeout;
-    func show() => println(self.timeout + self.cfg.timeout);
+// 类体导入：从模块里的实例对象导入成员，实现鸭子类型+组合
+module env {
+    class Settings() {
+        def timeout = 5;
+        def retries = 1;
+    }
 }
 
-Client.new().show();                 // 输出60
+class Client() {
+    def cfg = Settings.new();
+    from cfg import timeout, retries;   // 从实例对象cfg批量导入成员
+    func show() => println(self.timeout + self.retries + self.cfg.timeout);
+}
 
+Client.new().show();    // 11
+```
+
+```stamon
+// 类体导入：从普通实例对象导入成员，成员是值拷贝
+class Box(def size) {
+    def label = "box";
+}
+
+def box = Box.new(3);
+
+class Wrapper() {
+    import box;              // box成为同名成员
+    from box import size;    // size成为同名成员
+    func show() => println(self.size, self.box.label);
+}
+
+def w = Wrapper.new();
+box.size = 9;                // 之后修改box不影响已导入的成员
+w.show();                    // 3 box
+```
+
+```stamon
+// 匿名类、?的帧归属
 def o = class(def v) { def x = v; }.new(7);
 println(o.x);                // 输出7
 
 class Err(def msg) { func @is_error() => true; }
 
 class Config(def raw) {
-    def value = raw?;                // 出错时，整个初始化函数返回该错误对象
+    def value = raw?;        // 出错时，整个初始化函数返回该错误对象
     func get() => self.value;
 }
 
@@ -151,7 +181,7 @@ println(open(5).get());      // 5
 
 ```stamon
 class Bad(def x) {
-    return x;                        // 类体禁止 return 表达式
+    return x;                        // 类体禁止return表达式
 }
 
 class BadBox(def w) {
