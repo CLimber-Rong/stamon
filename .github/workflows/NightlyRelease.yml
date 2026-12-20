@@ -1,0 +1,45 @@
+#由AI生成
+name: Nightly Release
+
+on:
+  push:
+    branches: [ adventure ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release Stamon 2.5 PoC (Nightly)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Package nightly build
+        run: |
+          mkdir -p dist
+          cp -r poc dist/poc
+          cp LICENSE dist/LICENSE
+          cp "docs/概念版使用指南.md" dist/tutorial.md
+          cd dist
+          zip -r ../stamon_2.5_poc_nightly.zip poc LICENSE tutorial.md
+
+      - name: Publish pre-release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: v2.5-poc-nightly
+          target_commitish: ${{ github.sha }}
+          name: Stamon 2.5 PoC (Nightly)
+          prerelease: true
+          files: stamon_2.5_poc_nightly.zip
+          body: |
+            Stamon 2.5 PoC nightly build from commit ${{ github.sha }}.
+
+            压缩包内容：`poc/`、`LICENSE`、`tutorial.md`。
