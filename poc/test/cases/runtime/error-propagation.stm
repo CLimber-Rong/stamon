@@ -1,0 +1,21 @@
+import "println.stm";
+
+class Err(def message) {
+    func @is_error() => true;
+    func @error() => self.message;
+}
+
+class Config(def raw) {
+    def value = raw?;
+}
+
+func unwrap(value) {
+    def checked = value?;
+    return checked;
+}
+
+func outer(value) => unwrap(value)?;
+
+def failure = outer(Config.new(Err.new("invalid")));
+println(failure.@error());
+///invalid

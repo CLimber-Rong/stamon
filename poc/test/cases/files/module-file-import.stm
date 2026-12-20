@@ -1,0 +1,11 @@
+import "println.stm";
+
+module values {
+    def base = 7;
+    import "triple-lib.stm";
+    def result = triple(base);
+}
+
+import values;
+println(values.result);
+///21

@@ -1,0 +1,5 @@
+// 类体只能用return;提前退出，不能返回表达式
+class Invalid(def value) {
+    return value;
+}
+///#error: class body cannot return a value

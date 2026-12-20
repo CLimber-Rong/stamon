@@ -1,0 +1,15 @@
+import "println.stm";
+
+// 只有false、unit和数值零为假
+println(!false);
+println(!unit);
+println(!0);
+println(!0.0);
+println(!"");
+println(!{});
+///true
+///true
+///true
+///true
+///false
+///false

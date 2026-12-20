@@ -1,0 +1,10 @@
+import "println.stm";
+
+// 全局函数提升后可在声明前调用
+show();
+
+func show() {
+    println("ready");
+    return;
+}
+///ready

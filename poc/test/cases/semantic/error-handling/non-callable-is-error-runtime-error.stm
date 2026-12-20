@@ -1,0 +1,7 @@
+// @is_error存在但不可调用是运行时错误
+class Invalid {
+    def @is_error = true;
+}
+
+def value = Invalid.new()?;
+///#error: '@is_error' is not callable

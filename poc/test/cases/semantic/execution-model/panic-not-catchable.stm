@@ -1,0 +1,7 @@
+// panic;立即终止程序且不能由调用方捕获
+func fail() {
+    panic;
+}
+
+fail();
+///#error: panic reached

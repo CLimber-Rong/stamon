@@ -1,0 +1,4 @@
+class C(def x) {
+    func f() => x;
+}
+///#error: undefined name 'x'

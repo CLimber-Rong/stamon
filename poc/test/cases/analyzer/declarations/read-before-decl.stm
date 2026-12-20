@@ -1,0 +1,5 @@
+import "println.stm";
+
+println(value);
+def value = 5;
+///#error: undefined name 'value'

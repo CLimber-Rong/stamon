@@ -1,0 +1,7 @@
+import "println.stm";
+
+// 字符串不可迭代
+for character in "abc" {
+    println(character);
+}
+///#error: string is not iterable

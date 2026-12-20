@@ -1,0 +1,6 @@
+import "println.stm";
+
+// 列表下标必须是整数
+def values = {1, 2};
+println(values[1.0]);
+///#error: list index must be an integer

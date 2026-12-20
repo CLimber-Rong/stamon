@@ -1,0 +1,10 @@
+import "println.stm";
+
+// 只导入父模块不能访问未导入的子模块
+module app.tools {
+    def version = 1;
+}
+
+import app;
+println(app.tools.version);
+///#error: module 'app.tools' is not imported

@@ -1,0 +1,3 @@
+class C {}
+C = 1;
+///#error: cannot assign to 'C'

@@ -1,0 +1,7 @@
+import "println.stm";
+
+// 访问不存在的成员是运行时错误，退出码为1
+class Point() {}
+def point = Point.new();
+println(point.missing);
+///#error: member 'missing' does not exist

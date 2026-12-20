@@ -1,0 +1,9 @@
+{
+  "name": "stamon-adventure-poc",
+  "version": "2.5.0-poc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-reporter=./test/reporter.mjs"
+  }
+}

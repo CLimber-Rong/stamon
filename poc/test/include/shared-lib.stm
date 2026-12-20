@@ -1,0 +1,4 @@
+import "println.stm";
+
+println("library");
+func twice(value) => value * 2;

@@ -1,0 +1,9 @@
+import "println.stm";
+
+// 函数参数按位置接收，return表达式返回计算结果
+func add(left, right) {
+    return left + right;
+}
+
+println(add(2, 3));
+///5

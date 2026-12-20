@@ -1,0 +1,5 @@
+import "println.stm";
+
+// 字符串没有可直接访问的成员
+println("abc".length);
+///#error: string has no member 'length'

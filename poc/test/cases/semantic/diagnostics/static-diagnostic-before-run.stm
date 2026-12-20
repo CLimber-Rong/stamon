@@ -1,0 +1,6 @@
+import "println.stm";
+
+// 未确定赋值在运行前报告静态诊断
+def value;
+println(value);
+///#error: variable 'value' is not definitely assigned

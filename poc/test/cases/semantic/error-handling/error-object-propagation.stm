@@ -1,0 +1,25 @@
+import "println.stm";
+
+// 错误对象按协议传播，普通值则由?透传
+class Err(def message) {
+    func @is_error() => true;
+    func @error() => self.message;
+}
+
+func validate(value) {
+    if value < 0 { return Err.new("不能为负数"); }
+    return value;
+}
+
+func double(value) {
+    def checked = validate(value)?;
+    return checked * 2;
+}
+
+def failure = double(-1);
+println(failure.@error());
+println(double(3));
+println(5?);
+///不能为负数
+///6
+///5

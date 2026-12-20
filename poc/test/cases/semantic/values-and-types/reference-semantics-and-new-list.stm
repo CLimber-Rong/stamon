@@ -1,0 +1,16 @@
+import "println.stm";
+
+// 列表和对象赋值会共享引用，拼接会建立新列表
+class Point(def x) {}
+
+def first = {1, 2};
+def alias = first;
+alias[0] = 5;
+println(first[0]);
+
+def extended = first + {3};
+println(first[0]);
+println(extended[2]);
+///5
+///5
+///3

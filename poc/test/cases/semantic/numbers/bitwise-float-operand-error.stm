@@ -1,0 +1,5 @@
+import "println.stm";
+
+// 位运算不接受浮点操作数
+println(1.0 & 1);
+///#error: operator '&' requires integer operands

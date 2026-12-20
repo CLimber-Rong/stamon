@@ -1,0 +1,5 @@
+import "println.stm";
+
+// 读取未声明的名称是静态错误
+println(missing);
+///#error: undefined name 'missing'

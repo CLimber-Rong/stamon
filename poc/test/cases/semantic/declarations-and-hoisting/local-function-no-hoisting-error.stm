@@ -1,0 +1,7 @@
+// 局部函数不会提升，声明前调用是静态错误
+func run() {
+    helper();
+    func helper() { return; }
+    return;
+}
+///#error: undefined name 'helper'

@@ -1,0 +1,17 @@
+import "println.stm";
+
+// 数值和字符串按值比较，列表和对象按引用比较
+println(1 == 1.0);
+println("ab" == "a" + "b");
+println(unit == unit);
+
+def first = {1, 2};
+def alias = first;
+def sameContents = {1, 2};
+println(first == alias);
+println(first == sameContents);
+///true
+///true
+///true
+///true
+///false

@@ -1,0 +1,22 @@
+import "println.stm";
+
+// 左值链先检查对象，错误时不访问成员也不赋值
+class Err {
+    func @is_error() => true;
+}
+
+class Box(def value) {}
+
+func set_value(target) {
+    target?.value = 9;
+    return;
+}
+
+def box = Box.new(1);
+set_value(box);
+println(box.value);
+
+def failure = Err.new();
+println(set_value(failure) == failure);
+///9
+///true

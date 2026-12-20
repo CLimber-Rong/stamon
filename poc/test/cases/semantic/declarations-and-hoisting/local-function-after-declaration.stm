@@ -1,0 +1,10 @@
+import "println.stm";
+
+// 局部函数声明后可调用
+func run() {
+    func helper() { return 5; }
+    return helper();
+}
+
+println(run());
+///5

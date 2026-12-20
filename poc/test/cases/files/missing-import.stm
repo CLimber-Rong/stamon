@@ -1,0 +1,2 @@
+import "does-not-exist.stm";
+///#error: cannot find imported file 'does-not-exist.stm'

@@ -1,0 +1,20 @@
+import "println.stm";
+
+// 从模块中的实例导入成员，导入后可在类体作用域裸名访问
+module env {
+    class Settings() {
+        def timeout = 5;
+        def retries = 1;
+    }
+    def cfg = Settings.new();
+}
+
+class Client() {
+    import global.env.cfg;
+    from cfg import timeout, retries;
+
+    func total() => .timeout + .retries + .cfg.timeout;
+}
+
+println(Client.new().total());
+///11

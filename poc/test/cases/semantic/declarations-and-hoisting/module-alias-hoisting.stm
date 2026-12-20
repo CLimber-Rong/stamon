@@ -1,0 +1,12 @@
+import "println.stm";
+
+// 模块与别名声明提升，import可先于声明
+import public;
+
+module public = internal;
+module internal {
+    def value = 7;
+}
+
+println(public.value);
+///7

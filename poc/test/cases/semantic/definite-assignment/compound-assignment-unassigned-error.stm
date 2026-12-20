@@ -1,0 +1,4 @@
+// 复合赋值先读取，未赋值变量不能直接递增
+def count;
+count += 1;
+///#error: variable 'count' is not definitely assigned

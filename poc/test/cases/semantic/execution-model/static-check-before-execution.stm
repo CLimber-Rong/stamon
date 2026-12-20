@@ -1,0 +1,6 @@
+import "println.stm";
+
+// 完整静态检查会在运行前阻止程序执行
+def value;
+println(value);
+///#error: variable 'value' is not definitely assigned

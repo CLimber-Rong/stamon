@@ -1,0 +1,9 @@
+import "println.stm";
+
+def value = 1;
+func update() {
+    global.value = 4;
+    return global.value;
+}
+println(update());
+///4

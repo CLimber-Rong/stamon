@@ -1,0 +1,7 @@
+// 循环体内的return不保证函数返回
+func find(items) {
+    for item in items {
+        if item == 1 { return item; }
+    }
+}
+///#error: function 'find' does not return on all paths

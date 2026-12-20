@@ -1,0 +1,8 @@
+// 顶层?错误由VM输出并以退出码1终止
+class Err {
+    func @is_error() => true;
+    func @error() => "配置无效";
+}
+
+def result = Err.new()?;
+///#error: 配置无效

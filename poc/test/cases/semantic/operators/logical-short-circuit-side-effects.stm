@@ -1,0 +1,14 @@
+import "println.stm";
+
+// 逻辑运算跳过未执行分支的副作用
+func fallback() {
+    println("called");
+    return 7;
+}
+
+def a = 0 && fallback();
+def b = 1 || fallback();
+println(a);
+println(b);
+///0
+///1

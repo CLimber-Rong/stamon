@@ -1,0 +1,14 @@
+import "println.stm";
+
+// 按长度和按元素建立的列表具有相同类型
+def byLength = [3];
+def byElements = {1, 2, 3};
+def oneElement = {3};
+
+byLength[0] = 10;
+byLength[1] = 20;
+byLength[2] = 30;
+println(byLength[0] + byElements[0]);
+println(oneElement[0]);
+///11
+///3

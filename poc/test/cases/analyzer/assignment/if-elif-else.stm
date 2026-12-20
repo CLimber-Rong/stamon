@@ -1,0 +1,9 @@
+import "println.stm";
+
+def flag = true;
+def value;
+if flag { value = 1; }
+elif (value = 2) { }
+else { }
+println(value);
+///1

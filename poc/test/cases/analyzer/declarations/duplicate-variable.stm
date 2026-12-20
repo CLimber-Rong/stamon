@@ -1,0 +1,3 @@
+def a = 1;
+def a = 2;
+///#error: duplicate declaration of 'a'

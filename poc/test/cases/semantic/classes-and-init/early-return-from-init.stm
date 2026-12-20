@@ -1,0 +1,20 @@
+import "println.stm";
+
+// 提前return;结束初始化并返回已完整赋值的实例
+class Session(def token) {
+    def status;
+
+    if token == "" {
+        status = "anonymous";
+        return;
+    }
+
+    status = "authenticated";
+}
+
+def guest = Session.new("");
+def member = Session.new("secret");
+println(guest.status);
+println(member.status);
+///anonymous
+///authenticated

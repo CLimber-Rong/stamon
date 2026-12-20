@@ -1,0 +1,5 @@
+// 普通函数的正常路径必须返回或panic
+func choose(flag) {
+    if flag { return 1; }
+}
+///#error: function 'choose' does not return on all paths

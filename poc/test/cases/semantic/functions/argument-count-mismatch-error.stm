@@ -1,0 +1,4 @@
+// 实参与形参数量不一致是运行时错误
+func add(left, right) => left + right;
+add(1);
+///#error: function 'add' expects 2 argument(s), got 1

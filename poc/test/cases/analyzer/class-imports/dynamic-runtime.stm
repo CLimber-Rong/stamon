@@ -1,0 +1,7 @@
+import "println.stm";
+
+class B() { def x = 1; }
+def b = B.new();
+class C() { from b import x; }
+println(C.new().x);
+///1

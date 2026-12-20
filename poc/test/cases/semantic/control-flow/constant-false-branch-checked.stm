@@ -1,0 +1,5 @@
+import "println.stm";
+
+// 恒假分支仍接受静态检查，读取未声明名称是静态错误
+if false { println(missing); }
+///#error: undefined name 'missing'

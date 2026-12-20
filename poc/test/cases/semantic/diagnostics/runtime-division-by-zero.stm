@@ -1,0 +1,6 @@
+import "println.stm";
+
+// 运行时除零报告error类别并以退出码1结束
+def divisor = 0;
+println(10 / divisor);
+///#error: division by zero

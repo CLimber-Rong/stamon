@@ -1,0 +1,4 @@
+// 复合赋值会读取目标，未赋值变量不能参与运算
+def value;
+value += 1;
+///#error: variable 'value' is not definitely assigned

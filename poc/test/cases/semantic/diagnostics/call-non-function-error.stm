@@ -1,0 +1,4 @@
+// 调用非函数值是运行时错误，退出码为1
+def value = 3;
+value();
+///#error: is not callable

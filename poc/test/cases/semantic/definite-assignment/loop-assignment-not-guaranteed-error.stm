@@ -1,0 +1,7 @@
+import "println.stm";
+
+// 循环体赋值不能保证循环后的变量已赋值
+def result;
+for value in {1, 2} { result = value; }
+println(result);
+///#error: variable 'result' is not definitely assigned

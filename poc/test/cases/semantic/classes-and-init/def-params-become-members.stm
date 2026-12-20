@@ -1,0 +1,21 @@
+import "println.stm";
+
+// 带def参数成为成员，不带def参数只在初始化期间可见
+class User(def name, role) {
+    def label;
+
+    init {
+        def prefix = "[" + role + "]";
+        label = prefix + " " + name;
+    }
+
+    init {
+        if name == "" { label = "[" + role + "] guest"; }
+    }
+
+    func display() => .label;
+}
+
+def user = User.new("Mina", "admin");
+println(user.display());
+///[admin] Mina

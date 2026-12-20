@@ -1,0 +1,14 @@
+import "println.stm";
+
+// break退出最内层循环
+def found = 0;
+
+for value in {1, 2, 3} {
+    if value == 2 {
+        found = value;
+        break;
+    }
+}
+
+println(found);
+///2

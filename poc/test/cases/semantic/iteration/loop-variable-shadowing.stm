@@ -1,0 +1,11 @@
+import "println.stm";
+
+// 循环变量遮蔽同名外层变量，离开循环后外层绑定恢复
+def i = 99;
+for i in {1, 2} {
+    println(i);
+}
+println(i);
+///1
+///2
+///99

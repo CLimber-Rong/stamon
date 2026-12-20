@@ -1,0 +1,5 @@
+func outer(a) {
+    func inner() { return a; }
+    return inner();
+}
+///#error: undefined name 'a'

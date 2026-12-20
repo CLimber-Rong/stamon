@@ -1,0 +1,14 @@
+import "println.stm";
+
+// ?会传播未初始化槽位且不执行后续赋值
+func set_first(values) {
+    values[0]? = 5;
+    return values;
+}
+
+def items = [1];
+def result = set_first(items);
+println(result.@is_error());
+println(items[0].@is_error());
+///true
+///true

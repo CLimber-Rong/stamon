@@ -1,0 +1,9 @@
+import "println.stm";
+
+// 列表按顺序遍历，每轮重新绑定循环变量
+for value in {10, 20, 30} {
+    println(value);
+}
+///10
+///20
+///30

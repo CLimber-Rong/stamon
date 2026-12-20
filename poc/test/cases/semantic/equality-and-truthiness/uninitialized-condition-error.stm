@@ -1,0 +1,6 @@
+import "println.stm";
+
+// uninitialized不能参与条件判断
+def values = [1];
+if values[0] { println("ready"); }
+///#error: uninitialized value

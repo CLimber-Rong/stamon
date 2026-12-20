@@ -1,0 +1,8 @@
+module env {
+    class Settings() { def timeout = 5; }
+    def cfg = Settings.new();
+}
+class Client() {
+    import env.cfg;
+    from env.cfg import timeout;
+}

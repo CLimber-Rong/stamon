@@ -1,0 +1,8 @@
+// 给实例的方法赋值会在运行时出错
+class Worker() {
+    func run() => 1;
+}
+
+def worker = Worker.new();
+worker.run = 2;
+///#error: cannot assign to method 'run'

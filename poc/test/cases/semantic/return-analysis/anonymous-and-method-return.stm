@@ -1,0 +1,11 @@
+import "println.stm";
+
+// 匿名函数与方法也必须覆盖所有正常返回路径
+def increment = func(value) { return value + 1; };
+
+class Box(def value) {
+    func get() => self.value;
+}
+
+println(increment(Box.new(4).get()));
+///5

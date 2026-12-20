@@ -1,0 +1,12 @@
+import "println.stm";
+
+// 逻辑复合赋值按真值短路
+def count = 0;
+def value = 0;
+value &&= (count = count + 1);
+value ||= (count = count + 1);
+
+println(value);
+println(count);
+///1
+///1

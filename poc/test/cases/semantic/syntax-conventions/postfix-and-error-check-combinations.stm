@@ -1,0 +1,14 @@
+import "println.stm";
+
+// 后缀表达式、构造参数和错误检查的组合
+class Point(def x, def y) {}
+class Empty() {}
+
+def p = Point.new(1, 2);
+def q = Empty.new;
+println(p?.x);
+println(7??);
+
+q? = Empty.new();
+///1
+///7

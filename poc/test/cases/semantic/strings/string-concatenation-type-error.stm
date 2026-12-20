@@ -1,0 +1,5 @@
+import "println.stm";
+
+// 字符串不能拼接非字符串值
+println("value: " + 1);
+///#error: operator '+' is not supported for string and int

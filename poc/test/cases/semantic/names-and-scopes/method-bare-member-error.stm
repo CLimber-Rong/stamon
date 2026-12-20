@@ -1,0 +1,5 @@
+// 方法不能裸名访问成员
+class Point(def x) {
+    func read() => x;
+}
+///#error: undefined name 'x'

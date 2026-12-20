@@ -1,0 +1,4 @@
+class C(def x) {
+    def f = func() => self.x;
+}
+///#error: 'self' is only available inside a class body or method

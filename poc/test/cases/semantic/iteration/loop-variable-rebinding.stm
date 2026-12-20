@@ -1,0 +1,9 @@
+import "println.stm";
+
+// 修改当前循环变量不会改变下一轮绑定
+for i in {1, 2} {
+    println(i);
+    i = 100;
+}
+///1
+///2

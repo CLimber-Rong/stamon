@@ -1,0 +1,10 @@
+import "println.stm";
+
+// 类体顶层方法提升后可调用后声明的方法
+class Greeter(def name) {
+    func greeting() => self.salutation();
+    func salutation() => "Hello " + self.name;
+}
+
+println(Greeter.new("Mina").greeting());
+///Hello Mina

@@ -1,0 +1,10 @@
+import "println.stm";
+
+// 拼接产生新字符串，比较按内容和码点顺序进行
+def greeting = "hel" + "lo";
+println(greeting == "hello");
+println("Z" < "a");
+println("a" < "ab");
+///true
+///true
+///true

@@ -1,0 +1,2 @@
+class C() { import nope; }
+///#error: undefined name 'nope'

@@ -1,0 +1,4 @@
+func f(a) {
+    for i in a { return i; }
+}
+///#error: function 'f' does not return on all paths

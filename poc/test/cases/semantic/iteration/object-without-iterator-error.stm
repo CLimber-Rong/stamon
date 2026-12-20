@@ -1,0 +1,9 @@
+import "println.stm";
+
+// 没有迭代协议的对象不能遍历，运行时错误
+class Point(def x, def y) {}
+
+for point in Point.new(1, 2) {
+    println(point);
+}
+///#error: member '@iter' does not exist

@@ -1,0 +1,6 @@
+// 参数与局部变量属于同一作用域，不能重复声明
+func double(value) {
+    def value = 2;
+    return value;
+}
+///#error: duplicate declaration of 'value'

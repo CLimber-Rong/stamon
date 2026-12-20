@@ -1,0 +1,7 @@
+import "println.stm";
+
+def word = "中文𠀀";
+println(word[0] + word[1] + word[2]);
+println("Z" < "a");
+///中文𠀀
+///true

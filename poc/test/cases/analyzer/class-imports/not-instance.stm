@@ -1,0 +1,3 @@
+module m { class S() {} }
+class C() { import m.S; }
+///#error: 'm.S' is not an instance object

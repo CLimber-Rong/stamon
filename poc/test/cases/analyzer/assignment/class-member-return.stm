@@ -1,0 +1,5 @@
+class C(def w) {
+    def h;
+    if w > 0 { h = 1; } else { return; }
+}
+///#error: member 'h' is not definitely assigned

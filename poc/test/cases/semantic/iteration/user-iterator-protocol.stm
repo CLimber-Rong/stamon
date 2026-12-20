@@ -1,0 +1,24 @@
+import "println.stm";
+
+// 用户迭代器用错误对象表示正常结束
+class Done {
+    func @is_error() => true;
+}
+
+class Range(def limit) {
+    def current = 0;
+
+    func @iter() => self;
+    func @next() {
+        if self.current >= self.limit { return Done.new(); }
+        self.current = self.current + 1;
+        return self.current - 1;
+    }
+}
+
+for value in Range.new(3) {
+    println(value);
+}
+///0
+///1
+///2

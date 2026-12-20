@@ -1,0 +1,11 @@
+import "println.stm";
+
+// 匿名类也使用相同的初始化和成员访问规则
+def Pair = class(def left, def right) {
+    def sum = left + right;
+    func total() => .sum;
+};
+
+def pair = Pair.new(2, 3);
+println(pair.total());
+///5

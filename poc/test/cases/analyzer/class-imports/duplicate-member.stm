@@ -1,0 +1,6 @@
+class B() { def x = 1; }
+def b = B.new();
+class C() {
+    from b import x, x;
+}
+///#error: duplicate declaration of 'x'

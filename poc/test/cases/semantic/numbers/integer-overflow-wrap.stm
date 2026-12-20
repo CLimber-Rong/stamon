@@ -1,0 +1,14 @@
+import "println.stm";
+
+// 整数溢出按64位补码回绕
+def maximum = 9223372036854775807;
+def minimum = -9223372036854775807 - 1;
+
+println(maximum + 1);
+println(minimum - 1);
+println(minimum / -1 == minimum);
+println(minimum % -1);
+///-9223372036854775808
+///9223372036854775807
+///true
+///0

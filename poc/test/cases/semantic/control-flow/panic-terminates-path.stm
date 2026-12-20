@@ -1,0 +1,5 @@
+// panic终止不应继续执行的函数路径
+func require_positive(value) {
+    if value <= 0 { panic; }
+    return value;
+}

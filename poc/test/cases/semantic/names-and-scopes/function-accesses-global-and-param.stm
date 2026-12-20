@@ -1,0 +1,11 @@
+import "println.stm";
+
+// 函数可以访问全局变量和自己的参数
+def base = 10;
+
+func add_to_base(value) {
+    return base + value;
+}
+
+println(add_to_base(3));
+///13

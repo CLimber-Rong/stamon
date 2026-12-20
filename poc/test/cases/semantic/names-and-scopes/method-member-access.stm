@@ -1,0 +1,9 @@
+import "println.stm";
+
+// 方法通过self访问成员，成员名不能作为裸名访问
+class Point(def x, def y) {
+    func sum() => self.x + .y;
+}
+
+println(Point.new(2, 3).sum());
+///5

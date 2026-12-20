@@ -1,0 +1,12 @@
+import "println.stm";
+
+// continue跳过本轮剩余部分
+def total = 0;
+
+for value in {1, 2, 3} {
+    if value == 2 { continue; }
+    total = total + value;
+}
+
+println(total);
+///4

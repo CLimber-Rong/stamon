@@ -1,0 +1,4 @@
+// 多段模块路径和模块别名链的写法
+module m.n.p { def value = 1; }
+module X, Y { def shared = 2; }
+module P = Q = X;

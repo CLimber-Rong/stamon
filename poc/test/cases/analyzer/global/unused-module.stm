@@ -1,0 +1,6 @@
+import "println.stm";
+
+def value;
+module unused { global.value = 8; }
+println(global.value);
+///#error: variable 'value' is not definitely assigned

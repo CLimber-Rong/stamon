@@ -1,0 +1,3 @@
+// native调用至少要有一个参数表达式
+native();
+///#error: syntax error

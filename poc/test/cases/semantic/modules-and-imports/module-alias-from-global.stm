@@ -1,0 +1,7 @@
+// 别名在当前位置创建，最终目标从全局查找
+module shared {
+    def value = 1;
+}
+
+module localAlias = global.shared;
+module firstAlias = secondAlias = global.shared;

@@ -1,0 +1,8 @@
+// 给实例的成员类赋值会在运行时出错
+class Worker() {
+    class Result {}
+}
+
+def worker = Worker.new();
+worker.Result = 2;
+///#error: cannot assign to member class 'Result'

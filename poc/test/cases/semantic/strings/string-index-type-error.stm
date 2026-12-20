@@ -1,0 +1,5 @@
+import "println.stm";
+
+// 字符串下标必须是整数
+println("abc"[1.0]);
+///#error: string index must be an integer

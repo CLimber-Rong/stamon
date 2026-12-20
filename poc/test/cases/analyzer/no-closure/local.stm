@@ -1,0 +1,6 @@
+func outer() {
+    def b = 1;
+    func inner() { return b; }
+    return inner();
+}
+///#error: undefined name 'b'

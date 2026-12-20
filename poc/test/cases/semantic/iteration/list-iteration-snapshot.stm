@@ -1,0 +1,15 @@
+import "println.stm";
+
+// 列表遍历使用循环开始时的快照
+def values = {1, 2, 3};
+
+for value in values {
+    println(value);
+    values[0] = 9;
+}
+
+println(values[0]);
+///1
+///2
+///3
+///9

@@ -1,0 +1,7 @@
+class C() {
+    func f() {
+        self = 1;
+        return;
+    }
+}
+///#error: cannot assign to 'self'

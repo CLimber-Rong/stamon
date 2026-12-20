@@ -1,0 +1,14 @@
+import "println.stm";
+
+// 列表赋值共享引用，拼接则建立新列表
+def original = {1, 2};
+def alias = original;
+alias[0] = 5;
+println(original[0]);
+
+def extended = original + {3};
+println(original[0]);
+println(extended[2]);
+///5
+///5
+///3

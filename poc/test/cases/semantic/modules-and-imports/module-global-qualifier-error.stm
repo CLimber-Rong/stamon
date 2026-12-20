@@ -1,0 +1,5 @@
+// 模块声明和别名绑定的目标限定符不能有global前缀
+module a {}
+module global.b = a;
+module global.c {}
+///#error: cannot use 'global' qualifier

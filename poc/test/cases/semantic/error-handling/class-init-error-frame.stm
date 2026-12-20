@@ -1,0 +1,17 @@
+import "println.stm";
+
+// 类初始化中的?返回错误对象而不要求错误路径完成所有成员赋值
+class Err {
+    func @is_error() => true;
+}
+
+class Config(def raw) {
+    init {
+        raw?;
+    }
+    def value = raw;
+}
+
+def result = Config.new(Err.new());
+println(result.@is_error());
+///true

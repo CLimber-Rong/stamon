@@ -1,0 +1,11 @@
+import "println.stm";
+
+// 数值与字符串支持按规则进行大小比较
+println(2 < 2.5);
+println("abc" < "abd");
+println("Z" < "a");
+println("a" < "ab");
+///true
+///true
+///true
+///true

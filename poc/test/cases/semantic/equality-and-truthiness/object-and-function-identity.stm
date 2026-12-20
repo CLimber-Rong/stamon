@@ -1,0 +1,18 @@
+import "println.stm";
+
+// 对象和函数只与相同引用相等
+class Box(def value) {}
+
+def box = Box.new(1);
+def alias = box;
+println(box == alias);
+println(box == Box.new(1));
+
+func first() => 1;
+func second() => 1;
+println(first == first);
+println(first == second);
+///true
+///false
+///true
+///false

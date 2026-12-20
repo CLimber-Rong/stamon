@@ -1,0 +1,15 @@
+import "println.stm";
+
+// 全局函数可相互调用
+func is_even(n) {
+    if n == 0 { return true; }
+    return is_odd(n - 1);
+}
+
+func is_odd(n) {
+    if n == 0 { return false; }
+    return is_even(n - 1);
+}
+
+println(is_even(4));
+///true

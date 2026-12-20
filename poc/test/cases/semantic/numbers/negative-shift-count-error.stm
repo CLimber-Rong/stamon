@@ -1,0 +1,5 @@
+import "println.stm";
+
+// 负移位次数会产生运行时错误
+println(1 << -1);
+///#error: negative shift count

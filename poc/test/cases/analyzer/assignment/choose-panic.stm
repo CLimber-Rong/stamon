@@ -1,0 +1,9 @@
+import "println.stm";
+
+func choose(flag) {
+    def value;
+    if flag { value = 1; } else { panic; }
+    return value;
+}
+println(choose(true));
+///1

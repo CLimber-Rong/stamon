@@ -1,0 +1,7 @@
+// ?的错误路径退出函数，正常路径继续赋值
+func prepare(value) {
+    def result;
+    value?;
+    result = 5;
+    return result;
+}

@@ -1,0 +1,6 @@
+import "println.stm";
+
+def t;
+for i in {1, 2} { t = i; }
+println(t);
+///#error: variable 't' is not definitely assigned

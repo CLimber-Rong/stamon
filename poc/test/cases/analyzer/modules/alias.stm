@@ -1,0 +1,7 @@
+import "println.stm";
+
+module a { def v = 1; }
+module b = a;
+import b;
+println(b.v);
+///1

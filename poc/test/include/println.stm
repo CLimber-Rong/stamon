@@ -1,0 +1,2 @@
+// 打印一个值并换行，供需要输出内容的测试导入
+func println(value) => native("print", value);

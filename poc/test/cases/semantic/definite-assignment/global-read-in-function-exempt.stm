@@ -1,0 +1,9 @@
+import "println.stm";
+
+// 函数内全局变量读取不参与确定性赋值检查
+def value;
+func read() => value;
+
+value = 7;
+println(read());
+///7

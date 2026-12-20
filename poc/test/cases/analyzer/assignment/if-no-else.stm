@@ -1,0 +1,7 @@
+import "println.stm";
+
+def flag = true;
+def x;
+if flag { x = 1; }
+println(x);
+///#error: variable 'x' is not definitely assigned

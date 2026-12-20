@@ -1,0 +1,5 @@
+// 方法不能访问不带def的初始化参数
+class User(def name, role) {
+    func roleName() => role;
+}
+///#error: undefined name 'role'

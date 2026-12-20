@@ -1,0 +1,6 @@
+import "println.stm";
+
+module app.tools { def value = 1; }
+import app;
+println(app.tools.value);
+///#error: module 'app.tools' is not imported

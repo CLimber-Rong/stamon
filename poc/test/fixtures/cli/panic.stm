@@ -1,0 +1,6 @@
+func fail() {
+    panic;
+}
+
+fail();
+///#error: panic reached

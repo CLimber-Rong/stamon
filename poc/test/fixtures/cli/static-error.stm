@@ -1,0 +1,5 @@
+import "println.stm";
+
+def value;
+println(value);
+///#error: variable 'value' is not definitely assigned

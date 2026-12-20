@@ -1,0 +1,6 @@
+import "println.stm";
+
+// 变量声明前不能读取名称
+println(value);
+def value = 5;
+///#error: undefined name 'value'

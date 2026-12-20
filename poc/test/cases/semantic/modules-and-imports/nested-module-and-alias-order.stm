@@ -1,0 +1,26 @@
+import "println.stm";
+
+// 嵌套模块的初始化顺序和多名称绑定的别名语义
+module app.tools {
+    println("初始化tools");
+    def version = 1;
+}
+// app.tools、tools_alias与inner_alias指向同一模块
+// 导入这些名称只会初始化目标一次。
+
+module tools_alias = inner_alias = app.tools;
+import app.tools;
+import tools_alias;
+import inner_alias;
+import SharedAlias;
+
+println(app.tools.version);
+println(tools_alias.version);
+
+module Shared, SharedAlias { def count = 2; }
+// SharedAlias与Shared也指向同一模块。
+println(SharedAlias.count);
+///初始化tools
+///1
+///1
+///2

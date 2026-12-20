@@ -1,0 +1,7 @@
+// 循环中的return由循环后的panic补足
+func find(items, target) {
+    for item in items {
+        if item == target { return item; }
+    }
+    panic;
+}

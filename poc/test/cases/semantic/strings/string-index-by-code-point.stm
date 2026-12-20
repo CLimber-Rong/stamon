@@ -1,0 +1,10 @@
+import "println.stm";
+
+// 字符串下标按Unicode码点返回一个新字符串
+def word = "中文𠀀";
+println(word[0]);
+println(word[1]);
+println(word[2]);
+///中
+///文
+///𠀀

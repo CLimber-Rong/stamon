@@ -1,0 +1,14 @@
+import "println.stm";
+
+// 表达式体自动返回，裸return返回unit
+func twice(value) => value * 2;
+
+func choose(flag) {
+    if flag { return 1; }
+    return;
+}
+
+println(twice(3));
+println(choose(false) == unit);
+///6
+///true

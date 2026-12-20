@@ -1,0 +1,4 @@
+// 提升的函数名不可重新赋值
+func run() { return; }
+run = 1;
+///#error: cannot assign to 'run'

@@ -1,0 +1,14 @@
+import "println.stm";
+
+// 赋值结果是写入值，复合赋值读取后再写回
+def a;
+def b;
+def result = (a = b = 3) + 1;
+a += 2;
+
+println(result);
+println(a);
+println(b);
+///4
+///5
+///3

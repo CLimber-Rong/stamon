@@ -1,0 +1,3 @@
+module m { def x = 1; }
+class C() { import m; }
+///#error: module 'm' cannot be imported

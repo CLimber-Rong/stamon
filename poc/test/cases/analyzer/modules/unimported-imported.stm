@@ -1,0 +1,3 @@
+module m { def x = y; }
+import m;
+///#error: undefined name 'y'

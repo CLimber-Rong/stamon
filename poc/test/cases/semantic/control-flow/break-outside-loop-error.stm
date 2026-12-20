@@ -1,0 +1,3 @@
+// 循环外使用break是静态错误
+break;
+///#error: 'break' outside loop

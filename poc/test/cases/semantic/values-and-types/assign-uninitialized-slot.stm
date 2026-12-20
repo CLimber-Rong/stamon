@@ -1,0 +1,7 @@
+import "println.stm";
+
+// 给未初始化槽位赋值后可以正常读取
+def values = [1];
+values[0] = 7;
+println(values[0]);
+///7

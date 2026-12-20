@@ -1,0 +1,12 @@
+import "println.stm";
+
+// 首次导入模块时执行初始化，成员仍通过模块路径访问
+module math {
+    println("初始化math");
+    func add(a, b) => a + b;
+}
+
+import math;
+println(math.add(2, 3));
+///初始化math
+///5

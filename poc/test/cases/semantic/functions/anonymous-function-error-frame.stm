@@ -1,0 +1,20 @@
+import "println.stm";
+
+// 匿名函数内的?只退出匿名函数帧
+class Err {
+    func @is_error() => true;
+}
+
+func run(value) {
+    def transform = func(input) {
+        def checked = input?;
+        return checked + 1;
+    };
+    return transform(value)?;
+}
+
+println(run(2));
+def failed = run(Err.new());
+println(failed.@is_error());
+///3
+///true

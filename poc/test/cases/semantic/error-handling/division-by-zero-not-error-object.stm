@@ -1,0 +1,5 @@
+import "println.stm";
+
+// 除零属于运行时错误，不会转换成错误对象
+println(1 / 0);
+///#error: division by zero

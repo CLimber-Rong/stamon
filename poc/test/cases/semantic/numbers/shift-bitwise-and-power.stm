@@ -1,0 +1,17 @@
+import "println.stm";
+
+// 移位、位运算和幂运算按数值类型计算
+println(1 << 3);
+println(-8 >> 1);
+println(1 << 64);
+println(0b1100 & 0b1010);
+println(~0);
+println(2 ** 10);
+println(2 ** -1);
+///8
+///-4
+///0
+///8
+///-1
+///1024
+///0.5

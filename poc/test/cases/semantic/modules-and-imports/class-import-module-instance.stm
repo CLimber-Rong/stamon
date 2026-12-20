@@ -1,0 +1,18 @@
+import "println.stm";
+
+// 类体从模块中的实例导入成员
+module env {
+    class Settings() {
+        def timeout = 5;
+        def retries = 1;
+    }
+    def settings = Settings.new();
+}
+
+class Client() {
+    from env.settings import timeout, retries;
+    func total() => self.timeout + self.retries;
+}
+
+println(Client.new().total());
+///6

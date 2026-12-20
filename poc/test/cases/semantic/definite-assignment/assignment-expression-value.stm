@@ -1,0 +1,7 @@
+import "println.stm";
+
+// 赋值表达式返回写入值
+def first;
+def second = (first = 3);
+println(first + second);
+///6

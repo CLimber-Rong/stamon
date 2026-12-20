@@ -1,0 +1,15 @@
+import "println.stm";
+
+// 复合赋值中的目标位置只求值一次
+def calls = 0;
+func index() {
+    calls = calls + 1;
+    return 0;
+}
+
+def items = {10};
+items[index()] += 5;
+println(calls);
+println(items[0]);
+///1
+///15

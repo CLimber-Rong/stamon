@@ -1,0 +1,13 @@
+import "println.stm";
+
+// 块内声明遮蔽外层名称，离开块后外层名称重新可见
+def value = 1;
+
+if true {
+    def value = 2;
+    println(value);
+}
+
+println(value);
+///2
+///1

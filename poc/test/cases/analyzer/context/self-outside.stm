@@ -1,0 +1,2 @@
+def x = self;
+///#error: 'self' is only available inside a class body or method

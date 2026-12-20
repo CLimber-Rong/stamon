@@ -1,0 +1,15 @@
+import "println.stm";
+
+// 整数除法向零截断，混合运算得到浮点数
+println(-7 / 2);
+println(7 / 2.0);
+println(1 + 2.5);
+println(-7 % 2);
+println(7 % -2);
+println(7.5 % 2);
+///-3
+///3.5
+///3.5
+///-1
+///1
+///1.5

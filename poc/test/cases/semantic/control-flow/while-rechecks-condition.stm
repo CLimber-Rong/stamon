@@ -1,0 +1,9 @@
+import "println.stm";
+
+// while每轮重新判断条件
+def n = 0;
+while n < 3 {
+    n = n + 1;
+}
+println(n);
+///3

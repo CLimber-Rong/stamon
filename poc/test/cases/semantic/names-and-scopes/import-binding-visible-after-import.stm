@@ -1,0 +1,10 @@
+import "println.stm";
+
+// 导入绑定在import之后可见
+module settings {
+    def limit = 8;
+}
+
+import settings;
+println(settings.limit);
+///8

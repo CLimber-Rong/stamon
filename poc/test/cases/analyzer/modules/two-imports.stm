@@ -1,0 +1,4 @@
+module a { def x = 1; }
+module b { def x = 2; }
+import a;
+import b;

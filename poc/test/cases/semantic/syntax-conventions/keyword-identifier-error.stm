@@ -1,0 +1,3 @@
+// 硬关键字不能作为标识符，包括带@前缀的形式
+def @if = 1;
+///#error: syntax error

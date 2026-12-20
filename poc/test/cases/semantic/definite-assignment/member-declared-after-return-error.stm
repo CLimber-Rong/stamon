@@ -1,0 +1,6 @@
+// 提前return后声明的成员在该出口上仍未赋值
+class Config(def ready) {
+    if ready { return; }
+    def value = 1;
+}
+///#error: member 'value' is not definitely assigned

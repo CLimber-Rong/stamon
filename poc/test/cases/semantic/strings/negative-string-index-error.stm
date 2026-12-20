@@ -1,0 +1,5 @@
+import "println.stm";
+
+// 字符串下标不支持负数
+println("abc"[-1]);
+///#error: string index out of range

@@ -1,0 +1,4 @@
+// 调用非函数值是运行时错误
+def value = 3;
+value();
+///#error: value of kind 'int' is not callable

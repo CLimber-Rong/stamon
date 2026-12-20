@@ -1,0 +1,19 @@
+import "println.stm";
+
+// 直接赋值会初始化槽位，?会传播未初始化值
+func set_first(values) {
+    values[0]? = 5;
+    return values;
+}
+
+def items = [1];
+items[0] = 3;
+println(items[0]);
+
+def uninitializedItems = [1];
+def result = set_first(uninitializedItems);
+println(result.@is_error());
+println(uninitializedItems[0].@is_error());
+///3
+///true
+///true

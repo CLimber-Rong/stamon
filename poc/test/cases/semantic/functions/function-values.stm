@@ -1,0 +1,10 @@
+import "println.stm";
+
+// 函数值可以赋给变量、传入函数并调用
+func apply(operation, value) => operation(value);
+func keep(operation) { return operation; }
+def increment = func(n) => n + 1;
+
+def saved = keep(increment);
+println(apply(saved, 4));
+///5

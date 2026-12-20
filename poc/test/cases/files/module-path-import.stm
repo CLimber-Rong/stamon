@@ -1,0 +1,9 @@
+import "println.stm";
+
+module holder {
+    import "nested-lib.stm";
+}
+
+import holder.nested;
+println(holder.nested.value);
+///4

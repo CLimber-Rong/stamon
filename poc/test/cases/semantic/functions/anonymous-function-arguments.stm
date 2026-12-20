@@ -1,0 +1,10 @@
+import "println.stm";
+
+// 匿名函数所需的外层数据通过参数传入
+func outer(value) {
+    func inner(input) { return input + 1; }
+    return inner(value);
+}
+
+println(outer(4));
+///5

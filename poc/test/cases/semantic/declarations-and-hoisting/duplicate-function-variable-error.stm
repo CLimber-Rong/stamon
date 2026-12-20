@@ -1,0 +1,4 @@
+// 同一作用域不能用变量重复声明函数名
+func run() { return; }
+def run = 1;
+///#error: duplicate declaration of 'run'

@@ -1,0 +1,3 @@
+// 普通函数名未声明时是静态名称错误
+missing_operation(1);
+///#error: undefined name 'missing_operation'

@@ -1,0 +1,5 @@
+import "println.stm";
+
+// 布尔值不支持大小比较
+println(true < false);
+///#error: operator '<' is not supported for bool and bool

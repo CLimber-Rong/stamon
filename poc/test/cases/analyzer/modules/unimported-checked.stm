@@ -1,0 +1,5 @@
+import "println.stm";
+
+module m { def x = y; }
+println(1);
+///#error: undefined name 'y'

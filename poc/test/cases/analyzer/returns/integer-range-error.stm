@@ -1,0 +1,2 @@
+def x = 9223372036854775808;
+///#error: integer literal '9223372036854775808' is out of range

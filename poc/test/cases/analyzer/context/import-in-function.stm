@@ -1,0 +1,5 @@
+func f() {
+    import m;
+    return;
+}
+///#error: syntax error

@@ -1,0 +1,1 @@
+func triple(value) => value * 3;

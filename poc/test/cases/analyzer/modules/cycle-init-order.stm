@@ -1,0 +1,19 @@
+import "println.stm";
+
+module first {
+    println("first-start");
+    import second;
+    println("first-end");
+}
+
+module second {
+    println("second-start");
+    import first;
+    println("second-end");
+}
+
+import first;
+///first-start
+///second-start
+///second-end
+///first-end

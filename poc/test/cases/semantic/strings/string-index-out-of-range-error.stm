@@ -1,0 +1,5 @@
+import "println.stm";
+
+// 字符串下标必须在有效范围内
+println("abc"[3]);
+///#error: string index out of range

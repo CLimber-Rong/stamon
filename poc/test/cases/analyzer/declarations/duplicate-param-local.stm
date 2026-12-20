@@ -1,0 +1,5 @@
+func f(a) {
+    def a = 1;
+    return;
+}
+///#error: duplicate declaration of 'a'

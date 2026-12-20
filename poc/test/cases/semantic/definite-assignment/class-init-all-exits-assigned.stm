@@ -1,0 +1,10 @@
+import "println.stm";
+
+// 每条类初始化出口上的成员都已赋值
+class Range(def start) {
+    def end;
+    if start < 0 { end = 0; } else { end = start; }
+}
+
+println(Range.new(4).end);
+///4

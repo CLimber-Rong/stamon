@@ -1,0 +1,3 @@
+// 循环外使用continue是静态错误
+continue;
+///#error: 'continue' outside loop

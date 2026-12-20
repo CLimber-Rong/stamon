@@ -1,0 +1,6 @@
+import "println.stm";
+
+// 连续关系比较或连续相等比较不能构成比较链
+println(1 < 2 < 3);
+println(1 == 1 == true);
+///#error: syntax error

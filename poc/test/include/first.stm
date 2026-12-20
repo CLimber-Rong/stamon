@@ -1,0 +1,5 @@
+import "println.stm";
+import "second.stm";
+
+def first = 1;
+println("first");

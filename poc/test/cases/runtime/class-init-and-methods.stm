@@ -1,0 +1,19 @@
+import "println.stm";
+
+class User(def name, role) {
+    def label;
+    init {
+        def prefix = "[" + role + "]";
+        label = prefix + name;
+    }
+    func display() => .label;
+    func greeting() => "Hello " + self.display();
+}
+
+def user = User.new("Mina", "admin");
+def display = user.display;
+user.label = "ready";
+println(display());
+println(user.greeting());
+///ready
+///Hello ready

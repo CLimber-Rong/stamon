@@ -1,0 +1,12 @@
+import "println.stm";
+
+// 对未初始化槽位使用左值?会传播槽位值且不写入
+func set_first(values) => values[0]? = 5;
+
+def values = [1];
+def result = set_first(values);
+
+println(result.@is_error());
+println(values[0].@is_error());
+///true
+///true

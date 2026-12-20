@@ -1,0 +1,11 @@
+import "println.stm";
+
+// 每个条件分支都返回或终止
+func sign(value) {
+    if value > 0 { return 1; }
+    elif value < 0 { return -1; }
+    else { return 0; }
+}
+
+println(sign(-2));
+///-1

@@ -1,0 +1,3 @@
+// 按长度建立列表时不能使用浮点长度
+def invalidLength = [2.0];
+///#error: list length must be an integer

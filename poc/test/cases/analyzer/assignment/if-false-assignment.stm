@@ -1,0 +1,6 @@
+import "println.stm";
+
+def x;
+if false { x = 1; }
+println(x);
+///#error: variable 'x' is not definitely assigned

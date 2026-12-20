@@ -1,0 +1,6 @@
+import "println.stm";
+
+// 下标越界是运行时错误，退出码为1
+def values = {1, 2};
+println(values[5]);
+///#error: list index out of range

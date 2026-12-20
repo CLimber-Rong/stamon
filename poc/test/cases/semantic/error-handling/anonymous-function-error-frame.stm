@@ -1,0 +1,21 @@
+import "println.stm";
+
+// 匿名函数中的?只返回匿名函数帧
+class Err {
+    func @is_error() => true;
+}
+
+def inspect = func(value) {
+    def checked = value?;
+    return checked;
+};
+
+func run(value) {
+    def result = inspect(value)?;
+    return result;
+}
+
+println(run(4));
+println(run(Err.new()).@is_error());
+///4
+///true

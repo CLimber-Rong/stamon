@@ -1,0 +1,14 @@
+import "println.stm";
+
+// 经实例读取的方法保存后仍绑定原实例
+class Counter(def count) {
+    func increment() {
+        self.count = self.count + 1;
+        return self.count;
+    }
+}
+
+def counter = Counter.new(0);
+def next = counter.increment;
+println(next());
+///1

@@ -1,0 +1,3 @@
+// 整数值不能超出64位有符号范围
+def too_large = 9223372036854775808;
+///#error: integer literal '9223372036854775808' is out of range

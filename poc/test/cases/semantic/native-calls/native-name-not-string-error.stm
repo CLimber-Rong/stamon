@@ -1,0 +1,3 @@
+// 外部功能名不是字符串会在运行时出错
+native(123, "value");
+///#error: native function name must be a string

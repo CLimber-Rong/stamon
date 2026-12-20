@@ -1,0 +1,8 @@
+import "println.stm";
+
+module app.tools { def value = 1; }
+module used { import app.tools; }
+import used;
+import app;
+println(app.tools.value);
+///1

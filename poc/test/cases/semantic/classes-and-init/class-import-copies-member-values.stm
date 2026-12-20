@@ -1,0 +1,22 @@
+import "println.stm";
+
+// 导入实例与导入成员值，后者不会随源成员改变
+class Box(def size) {
+    def label = "box";
+}
+
+def box = Box.new(3);
+
+class Wrapper() {
+    import box;
+    from box import size;
+}
+
+def wrapper = Wrapper.new();
+println(wrapper.size);
+box.size = 9;
+println(wrapper.size);
+println(wrapper.box.label);
+///3
+///3
+///box

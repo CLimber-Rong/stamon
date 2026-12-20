@@ -1,0 +1,10 @@
+import "println.stm";
+
+def values = {1, 2};
+for value in values, {3} {
+    println(value);
+    values[0] = 9;
+}
+///1
+///2
+///3

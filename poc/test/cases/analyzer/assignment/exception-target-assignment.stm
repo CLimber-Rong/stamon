@@ -1,0 +1,3 @@
+def a;
+a? = 1;
+///#error: variable 'a' is not definitely assigned

@@ -1,0 +1,7 @@
+// 没有else时仍有未赋值的正常路径
+func choose(flag) {
+    def value;
+    if flag { value = 1; }
+    return value;
+}
+///#error: variable 'value' is not definitely assigned

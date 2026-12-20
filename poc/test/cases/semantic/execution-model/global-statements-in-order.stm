@@ -1,0 +1,8 @@
+import "println.stm";
+
+// 全局初始化语句按源码顺序执行
+def base = 10;
+func add(value) => base + value;
+
+println(add(5));
+///15

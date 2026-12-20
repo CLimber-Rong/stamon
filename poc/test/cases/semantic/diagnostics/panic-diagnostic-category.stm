@@ -1,0 +1,7 @@
+// panic;使用panic类别并标记关键字位置
+func fail() {
+    panic;
+}
+
+fail();
+///#error: panic reached

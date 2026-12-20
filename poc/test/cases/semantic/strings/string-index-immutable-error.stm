@@ -1,0 +1,4 @@
+// 字符串字符不能通过下标写入
+def text = "abc";
+text[0] = "x";
+///#error: strings are immutable

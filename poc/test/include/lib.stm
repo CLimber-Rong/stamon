@@ -1,0 +1,5 @@
+import "println.stm";
+
+println("初始化lib");
+def base = 10;
+func twice(value) => value * 2;

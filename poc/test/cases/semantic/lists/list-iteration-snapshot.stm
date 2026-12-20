@@ -1,0 +1,11 @@
+import "println.stm";
+
+// 列表迭代使用循环开始时的快照
+def values = {1, 2, 3};
+for value in values {
+    values[0] = 99;
+    println(value);
+}
+///1
+///2
+///3

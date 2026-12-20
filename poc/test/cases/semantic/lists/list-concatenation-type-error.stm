@@ -1,0 +1,5 @@
+import "println.stm";
+
+// 列表拼接不能使用非列表操作数
+println({1, 2} + 3);
+///#error: operator '+' is not supported for list and int

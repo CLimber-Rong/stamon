@@ -1,0 +1,4 @@
+func f(a) {
+    if a > 0 { return 1; }
+}
+///#error: function 'f' does not return on all paths

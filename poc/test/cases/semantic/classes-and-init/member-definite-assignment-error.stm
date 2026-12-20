@@ -1,0 +1,6 @@
+// 正常结束路径上的每个成员都必须确定赋值
+class Box(def width) {
+    def height;
+    if width > 0 { height = width; }
+}
+///#error: member 'height' is not definitely assigned

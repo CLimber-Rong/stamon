@@ -1,0 +1,5 @@
+// 调用结果和括号表达式不能作为赋值目标
+func make() => [1];
+make()[0] = 5;
+(1) = 2;
+///#error: syntax error

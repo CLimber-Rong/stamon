@@ -1,0 +1,6 @@
+import "println.stm";
+
+// 恒假分支也检查未赋值读取
+def value;
+if false { println(value); }
+///#error: variable 'value' is not definitely assigned

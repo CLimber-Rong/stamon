@@ -1,0 +1,20 @@
+import "println.stm";
+
+// ?只退出发现错误对象的当前帧
+class Err {
+    func @is_error() => true;
+}
+
+func inner(value) {
+    def result = value?;
+    return result + 1;
+}
+
+func outer() {
+    def result = inner(Err.new());
+    return result?;
+}
+
+def value = outer();
+println(value.@is_error());
+///true

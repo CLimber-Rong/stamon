@@ -1,0 +1,6 @@
+import "println.stm";
+
+// 单语句块与悬空else的匹配
+def outer = false, inner = false;
+
+if outer: if inner: println("inner"); else: println("inner else");

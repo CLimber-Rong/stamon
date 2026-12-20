@@ -1,0 +1,5 @@
+import "println.stm";
+
+module a { def v = 1; }
+println(a.v);
+///#error: undefined name 'a'

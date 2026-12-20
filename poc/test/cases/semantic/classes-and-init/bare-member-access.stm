@@ -1,0 +1,17 @@
+import "println.stm";
+
+// 类体可裸名访问成员，方法通过self.member或.member访问成员
+class Point(def x, def y) {
+    def sum = x + y;
+
+    func moved(dx, dy) => Point.new(self.x + dx, self.y + dy);
+    func total() => .x + .y;
+}
+
+def p = Point.new(1, 2);
+println(p.sum);
+
+p.x = 9;
+println(p.moved(1, 1).total());
+///3
+///13

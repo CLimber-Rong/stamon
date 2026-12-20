@@ -1,0 +1,5 @@
+// 恒假分支仍参与返回值分析
+func maybe() {
+    if false { return 1; }
+}
+///#error: function 'maybe' does not return on all paths

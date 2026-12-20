@@ -1,0 +1,5 @@
+// 赋给成员变量的匿名函数不是方法，不能使用self
+class Counter(def count) {
+    def current = func() => self.count;
+}
+///#error: 'self' is only available inside a class body or method

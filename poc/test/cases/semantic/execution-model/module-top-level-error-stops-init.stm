@@ -1,0 +1,16 @@
+import "println.stm";
+
+// 模块顶层未处理的?错误会终止初始化和后续程序
+class Err {
+    func @is_error() => true;
+    func @error() => "初始化失败";
+}
+
+module settings {
+    Err.new()?;
+    println("不会执行");
+}
+
+import settings;
+println("导入后的语句也不会执行");
+///#error: 初始化失败

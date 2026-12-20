@@ -1,0 +1,5 @@
+import "println.stm";
+
+// 算术运算的操作数类型不匹配会产生运行时错误
+println(1 + "one");
+///#error: operator '+' is not supported for int and string

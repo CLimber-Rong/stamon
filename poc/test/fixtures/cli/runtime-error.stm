@@ -1,0 +1,4 @@
+import "println.stm";
+
+native("print", 1 / 0);
+///#error: division by zero

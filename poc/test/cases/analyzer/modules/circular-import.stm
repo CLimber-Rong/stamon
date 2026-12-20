@@ -1,0 +1,3 @@
+module a { import b; }
+module b { import a; }
+import a;

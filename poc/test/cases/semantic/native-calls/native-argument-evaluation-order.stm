@@ -1,0 +1,11 @@
+import "println.stm";
+
+// native的普通实参按从左到右求值
+func make_message() {
+    println("先求值实参");
+    return "完成";
+}
+
+native("print", make_message());
+///先求值实参
+///完成

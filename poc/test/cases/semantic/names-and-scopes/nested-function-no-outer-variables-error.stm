@@ -1,0 +1,9 @@
+// 嵌套函数看不到外层函数的参数和局部变量
+func outer(input) {
+    def saved = input;
+    func inner() {
+        return saved;
+    }
+    return inner();
+}
+///#error: undefined name 'saved'

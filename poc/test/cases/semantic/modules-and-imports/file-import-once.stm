@@ -1,0 +1,7 @@
+import "println.stm";
+import "lib.stm";
+
+println(twice(base));
+import "lib.stm";
+///初始化lib
+///20

@@ -1,0 +1,10 @@
+import "println.stm";
+
+// 逻辑运算短路并返回操作数原值
+def left = 0 || 5;
+def right = 5 && 0;
+
+println(left);
+println(right);
+///5
+///0

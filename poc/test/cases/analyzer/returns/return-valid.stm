@@ -1,0 +1,9 @@
+class C(def n) {
+    init {
+        if n < 0 { return; }
+    }
+}
+
+func f(a) => a;
+func g(a) { a?; panic; }
+func h(a) { a?; return 1; }

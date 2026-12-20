@@ -1,0 +1,11 @@
+import "println.stm";
+
+// 比较表达式分组、赋值表达式和幂运算优先级
+def a = 1, b = 2;
+
+println(a < b == true);
+println((a = 5) + 1);
+println(-2 ** 2);
+///true
+///6
+///-4

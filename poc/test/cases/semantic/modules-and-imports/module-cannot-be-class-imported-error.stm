@@ -1,0 +1,7 @@
+// 模块是命名空间，不能作为实例对象导入到类体
+module env { def value = 1; }
+
+class Client() {
+    import env;
+}
+///#error: module 'env' cannot be imported

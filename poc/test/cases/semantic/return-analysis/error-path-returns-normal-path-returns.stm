@@ -1,0 +1,5 @@
+// ?错误路径返回，正常路径仍显式返回
+func checked(value) {
+    value?;
+    return value;
+}

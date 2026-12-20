@@ -1,0 +1,2 @@
+import "sibling.stm";
+native("print", value);

@@ -1,0 +1,15 @@
+import "println.stm";
+
+module shared { def value = 1; }
+import shared;
+
+module local {
+    module shared { def value = 2; }
+    import shared;
+    def relative = shared.value;
+    def absolute = global.shared.value;
+}
+
+import local;
+println(local.relative + local.absolute);
+///3

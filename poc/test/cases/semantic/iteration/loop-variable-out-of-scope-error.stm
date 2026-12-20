@@ -1,0 +1,9 @@
+import "println.stm";
+
+// 循环变量只在循环体内可见，循环后读取是静态错误
+for i in {1} {
+    println(i);
+}
+
+println(i);
+///#error: undefined name 'i'

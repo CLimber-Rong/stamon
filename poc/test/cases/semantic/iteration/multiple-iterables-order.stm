@@ -1,0 +1,16 @@
+import "println.stm";
+
+// 多个迭代表达式只求值一次，并按顺序遍历
+func make_values() {
+    println("make");
+    return {1, 2};
+}
+
+for value in make_values(), {3, 4} {
+    println(value);
+}
+///make
+///1
+///2
+///3
+///4

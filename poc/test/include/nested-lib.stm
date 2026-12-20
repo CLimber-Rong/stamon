@@ -1,0 +1,1 @@
+module nested { def value = 4; }

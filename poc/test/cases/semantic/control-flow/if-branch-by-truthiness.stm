@@ -1,0 +1,13 @@
+import "println.stm";
+
+// 条件按真值规则选择一个分支
+def score = 85;
+
+if score >= 90 {
+    println("A");
+} elif score >= 60 {
+    println("pass");
+} else {
+    println("fail");
+}
+///pass

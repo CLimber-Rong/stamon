@@ -1,0 +1,4 @@
+// 外部功能名可以在运行时由表达式计算
+def operation = "pr" + "int";
+native(operation, "由print输出");
+///由print输出

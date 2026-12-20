@@ -1,0 +1,10 @@
+import "println.stm";
+
+// break退出循环，continue直接请求同一迭代器的下一项
+for value in {1, 2, 3, 4} {
+    if value == 2 { continue; }
+    if value == 4 { break; }
+    println(value);
+}
+///1
+///3

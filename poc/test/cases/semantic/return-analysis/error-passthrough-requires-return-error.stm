@@ -1,0 +1,5 @@
+// ?的正常透传路径仍须返回或panic
+func check(value) {
+    value?;
+}
+///#error: function 'check' does not return on all paths

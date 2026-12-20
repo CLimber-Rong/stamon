@@ -1,0 +1,12 @@
+import "println.stm";
+
+// 对象别名指向同一实例
+class Point(def x) {}
+
+def point = Point.new(1);
+def alias = point;
+alias.x = 9;
+println(point.x);
+println(point == alias);
+///9
+///true

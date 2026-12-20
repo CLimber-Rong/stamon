@@ -1,0 +1,7 @@
+import "println.stm";
+
+def value;
+module initialize { global.value = 8; }
+import initialize;
+println(global.value);
+///8

@@ -1,0 +1,12 @@
+import "println.stm";
+
+// 模块在首次导入时初始化一次
+module settings {
+    println("初始化settings");
+    def retries = 3;
+}
+
+import settings;
+println(settings.retries);
+///初始化settings
+///3

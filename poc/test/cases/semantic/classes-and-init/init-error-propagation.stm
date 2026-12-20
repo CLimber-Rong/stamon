@@ -1,0 +1,19 @@
+import "println.stm";
+
+// 初始化中的?返回错误对象，调用方可继续传播
+class Err(def message) {
+    func @is_error() => true;
+}
+
+class Config(def raw) {
+    def value = raw?;
+    func get() => self.value;
+}
+
+def failed = Config.new(Err.new("invalid"));
+println(failed.@is_error());
+
+func load(raw) => Config.new(raw)?;
+println(load(5).get());
+///true
+///5

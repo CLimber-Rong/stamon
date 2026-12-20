@@ -1,0 +1,7 @@
+class Err {
+    func @is_error() => true;
+    func @error() => "bad input";
+}
+
+Err.new()?;
+///#error: bad input

@@ -1,0 +1,6 @@
+class B() { def x; }
+def b = B.new();
+class C() {
+    from b import x;
+}
+///#error: member 'x' is not definitely assigned

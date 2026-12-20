@@ -1,0 +1,5 @@
+// 匿名函数不是方法，不能访问self
+class User(def name) {
+    def getName = func() => self.name;
+}
+///#error: 'self' is only available inside a class body or method

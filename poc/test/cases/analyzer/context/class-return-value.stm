@@ -1,0 +1,4 @@
+class C() {
+    return 1;
+}
+///#error: class body cannot return a value

@@ -1,0 +1,11 @@
+import "println.stm";
+
+// 全局顶层的?由VM调用@error并终止程序
+class Err(def message) {
+    func @is_error() => true;
+    func @error() => self.message;
+}
+
+def value = Err.new("配置无效")?;
+println("不会执行");
+///#error: 配置无效

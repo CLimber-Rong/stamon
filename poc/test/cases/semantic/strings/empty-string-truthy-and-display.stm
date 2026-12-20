@@ -1,0 +1,10 @@
+import "println.stm";
+
+// 空字符串为真，输出显示字符串内容
+if "" {
+    println("空字符串为真");
+}
+
+println("hello");
+///空字符串为真
+///hello

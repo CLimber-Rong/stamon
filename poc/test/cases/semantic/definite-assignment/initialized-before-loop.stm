@@ -1,0 +1,11 @@
+import "println.stm";
+
+// 循环前初始化使循环后的读取合法
+def total = unit;
+
+for value in {1, 2, 3} {
+    total = value;
+}
+
+println(total);
+///3

@@ -1,0 +1,8 @@
+import "println.stm";
+
+// 变量可依次保存不同类型的值
+def value = 1;
+value = "one";
+value = {1, 2};
+println(value[0]);
+///1

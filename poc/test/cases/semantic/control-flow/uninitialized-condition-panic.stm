@@ -1,0 +1,6 @@
+import "println.stm";
+
+// 条件读取未初始化槽位会在运行时panic
+def values = [1];
+if values[0] { println("ready"); }
+///#error: uninitialized value

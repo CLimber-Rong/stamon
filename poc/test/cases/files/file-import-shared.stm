@@ -1,0 +1,8 @@
+import "println.stm";
+import "shared-lib.stm";
+
+def base = 5;
+println(twice(base));
+import "shared-lib.stm";
+///library
+///10

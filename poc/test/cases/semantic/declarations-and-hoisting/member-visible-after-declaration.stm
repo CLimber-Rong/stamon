@@ -1,0 +1,6 @@
+// 成员变量按声明顺序可见，声明前读取是静态错误
+class Settings() {
+    def copied = value;
+    def value = 5;
+}
+///#error: undefined name 'value'

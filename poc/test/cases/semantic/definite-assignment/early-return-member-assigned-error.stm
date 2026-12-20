@@ -1,0 +1,6 @@
+// 类初始化的提前return路径也必须给所有成员赋值
+class Box(def width) {
+    def height;
+    if width > 0 { height = width; } else { return; }
+}
+///#error: member 'height' is not definitely assigned

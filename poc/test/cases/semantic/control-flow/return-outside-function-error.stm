@@ -1,0 +1,3 @@
+// 函数外使用return是静态错误
+return 1;
+///#error: 'return' outside function

@@ -1,0 +1,3 @@
+func run() { return; }
+def run = 1;
+///#error: duplicate declaration of 'run'

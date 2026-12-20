@@ -1,0 +1,20 @@
+import "println.stm";
+
+// 方法、匿名函数成员和成员类有不同的访问方式
+class Counter(def count) {
+    class Step { def size = 1; }
+    def bump = func(n) => n + 1;
+
+    func increment() => .count = .count + 1;
+    func twice() => .increment() + .increment();
+}
+
+def c = Counter.new(0);
+println(c.twice());
+println(c.bump(4));
+println(Counter.Step.new.size);
+println(c.Step.new().size);
+///3
+///5
+///1
+///1

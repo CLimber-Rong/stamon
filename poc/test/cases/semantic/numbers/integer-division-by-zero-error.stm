@@ -1,0 +1,5 @@
+import "println.stm";
+
+// 整数除零会产生运行时错误
+println(1 / 0);
+///#error: division by zero

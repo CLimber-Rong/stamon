@@ -1,0 +1,4 @@
+// 独立块语句和带参数的panic形式不属于合法语法
+{ def value = 1; }
+panic("failed");
+///#error: syntax error

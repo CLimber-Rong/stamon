@@ -1,0 +1,6 @@
+import "println.stm";
+
+// 字符串使用?时透传原值
+func relay(value) => value?;
+println(relay("ready"));
+///ready

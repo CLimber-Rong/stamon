@@ -1,0 +1,10 @@
+import "println.stm";
+
+// 导入路径只绑定根名称，不会建立独立的子模块名称
+module app.tools {
+    def version = 1;
+}
+
+import app.tools;
+println(tools.version);
+///#error: undefined name 'tools'

@@ -1,0 +1,8 @@
+// self不可赋值，即使赋值位置带?也不例外
+class Point() {
+    func reset() {
+        self? = 1;
+        return;
+    }
+}
+///#error: cannot assign to 'self'

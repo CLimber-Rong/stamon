@@ -1,0 +1,6 @@
+func run() {
+    helper();
+    func helper() { return; }
+    return;
+}
+///#error: undefined name 'helper'

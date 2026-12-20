@@ -1,0 +1,5 @@
+module env {
+    class S() {}
+    def s = S.new();
+}
+class C() { import env.s; }

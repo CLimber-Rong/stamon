@@ -1,0 +1,4 @@
+import "println.stm";
+
+println("ok");
+///ok

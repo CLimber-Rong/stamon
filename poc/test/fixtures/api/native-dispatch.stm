@@ -1,0 +1,5 @@
+import "println.stm";
+
+def result = native("sum", 2, 3);
+println(result);
+///5

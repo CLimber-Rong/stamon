@@ -1,0 +1,5 @@
+// 方法内不能裸名访问实例成员
+class Counter(def count) {
+    func current() => count;
+}
+///#error: undefined name 'count'

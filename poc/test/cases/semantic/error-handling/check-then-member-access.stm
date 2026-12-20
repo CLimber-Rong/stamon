@@ -1,0 +1,3 @@
+// a?.member不是可选链，检查通过后仍会访问member
+unit?.member;
+///#error: value of kind 'unit' has no members

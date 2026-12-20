@@ -1,0 +1,6 @@
+// 同一函数作用域内不能重复声明参数名
+func show(value) {
+    def value = 2;
+    return value;
+}
+///#error: duplicate declaration of 'value'

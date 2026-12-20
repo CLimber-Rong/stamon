@@ -1,0 +1,3 @@
+def n;
+n += 1;
+///#error: variable 'n' is not definitely assigned
