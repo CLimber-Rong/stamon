@@ -48,6 +48,9 @@ jobs:
           comment_mode: always
           report_individual_runs: true
           deduplicate_classes_by_file_name: false
+          # GitHub may attach API-created check runs to another workflow's
+          # suite on the same commit, so skip the check run.
+          check_run: false
 
       - name: Upload test reports
         uses: actions/upload-artifact@v6
